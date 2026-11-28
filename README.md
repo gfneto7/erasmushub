@@ -51,6 +51,13 @@ Todas as contas foram criadas via `DatabaseSeeder` com a palavra-passe padrão: 
 
 ## 🗄️ 4. Modelo de Dados e Diagrama ER
 
+O modelo relacional segue a notação formal **Crow's Foot (Pé de Galinha)**, com integridade referencial estrita e relações explícitas entre utilizadores, papéis, categorias, cidades e guias:
+
+<p align="center">
+  <img src="docs/erd-diagram.svg" alt="Diagrama Entidade-Relacionamento ErasmusHub (Notação Crow's Foot)" width="100%">
+</p>
+
+### Definição Mermaid (Notação Crow's Foot):
 ```mermaid
 erDiagram
     ROLES ||--o{ USERS : "tem"
@@ -61,13 +68,13 @@ erDiagram
     GUIDES ||--o| IMAGES : "possui"
 
     ROLES {
-        bigint id
+        bigint id PK
         string name
     }
 
     USERS {
-        bigint id
-        bigint role_id
+        bigint id PK
+        bigint role_id FK
         string name
         string email
         string password
@@ -78,7 +85,7 @@ erDiagram
     }
 
     COUNTRIES {
-        bigint id
+        bigint id PK
         string name
         string code
         string flag_emoji
@@ -88,8 +95,8 @@ erDiagram
     }
 
     CITIES {
-        bigint id
-        bigint country_id
+        bigint id PK
+        bigint country_id FK
         string name
         string slug
         decimal latitude
@@ -102,7 +109,7 @@ erDiagram
     }
 
     CATEGORIES {
-        bigint id
+        bigint id PK
         string name
         string slug
         text description
@@ -111,10 +118,10 @@ erDiagram
     }
 
     GUIDES {
-        bigint id
-        bigint category_id
-        bigint author_id
-        bigint city_id
+        bigint id PK
+        bigint category_id FK
+        bigint author_id FK
+        bigint city_id FK
         string title
         string slug
         string summary
@@ -127,8 +134,8 @@ erDiagram
     }
 
     IMAGES {
-        bigint id
-        bigint guide_id
+        bigint id PK
+        bigint guide_id FK
         string path
         string mime_type
         integer size
