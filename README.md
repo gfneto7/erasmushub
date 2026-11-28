@@ -52,91 +52,89 @@ Todas as contas foram criadas via `DatabaseSeeder` com a palavra-passe padrão: 
 ## 🗄️ 4. Modelo de Dados e Diagrama ER
 
 ```mermaid
-classDiagram
-    direction TB
+erDiagram
+    ROLES ||--o{ USERS : "tem"
+    USERS ||--o{ GUIDES : "escreve"
+    CATEGORIES ||--o{ GUIDES : "classifica"
+    COUNTRIES ||--o{ CITIES : "contem"
+    CITIES ||--o{ GUIDES : "localiza"
+    GUIDES ||--o| IMAGES : "possui"
 
-    ROLES "1" -- "0..*" USERS : tem
-    USERS "1" -- "0..*" GUIDES : escreve
-    CATEGORIES "1" -- "0..*" GUIDES : classifica
-    COUNTRIES "1" -- "0..*" CITIES : contem
-    CITIES "1" -- "0..*" GUIDES : localiza
-    GUIDES "1" -- "0..1" IMAGES : possui
-
-    class ROLES {
-        +bigint id [PK]
-        +string name
+    ROLES {
+        bigint id
+        string name
     }
 
-    class USERS {
-        +bigint id [PK]
-        +bigint role_id [FK]
-        +string name
-        +string email
-        +string password
-        +boolean is_active
-        +timestamp email_verified_at
-        +timestamp created_at
-        +timestamp updated_at
+    USERS {
+        bigint id
+        bigint role_id
+        string name
+        string email
+        string password
+        boolean is_active
+        timestamp email_verified_at
+        timestamp created_at
+        timestamp updated_at
     }
 
-    class COUNTRIES {
-        +bigint id [PK]
-        +string name
-        +string code
-        +string flag_emoji
-        +string currency
-        +timestamp created_at
-        +timestamp updated_at
+    COUNTRIES {
+        bigint id
+        string name
+        string code
+        string flag_emoji
+        string currency
+        timestamp created_at
+        timestamp updated_at
     }
 
-    class CITIES {
-        +bigint id [PK]
-        +bigint country_id [FK]
-        +string name
-        +string slug
-        +decimal latitude
-        +decimal longitude
-        +string main_university
-        +text description
-        +string cost_of_living
-        +timestamp created_at
-        +timestamp updated_at
+    CITIES {
+        bigint id
+        bigint country_id
+        string name
+        string slug
+        decimal latitude
+        decimal longitude
+        string main_university
+        text description
+        string cost_of_living
+        timestamp created_at
+        timestamp updated_at
     }
 
-    class CATEGORIES {
-        +bigint id [PK]
-        +string name
-        +string slug
-        +text description
-        +timestamp created_at
-        +timestamp updated_at
+    CATEGORIES {
+        bigint id
+        string name
+        string slug
+        text description
+        timestamp created_at
+        timestamp updated_at
     }
 
-    class GUIDES {
-        +bigint id [PK]
-        +bigint category_id [FK]
-        +bigint author_id [FK]
-        +bigint city_id [FK]
-        +string title
-        +string slug
-        +string summary
-        +text content
-        +string city
-        +string status
-        +timestamp published_at
-        +timestamp created_at
-        +timestamp updated_at
+    GUIDES {
+        bigint id
+        bigint category_id
+        bigint author_id
+        bigint city_id
+        string title
+        string slug
+        string summary
+        text content
+        string city
+        string status
+        timestamp published_at
+        timestamp created_at
+        timestamp updated_at
     }
 
-    class IMAGES {
-        +bigint id [PK]
-        +bigint guide_id [FK]
-        +string path
-        +string mime_type
-        +integer size
-        +string alt_text
-        +timestamp created_at
-        +timestamp updated_at
+    IMAGES {
+        bigint id
+        bigint guide_id
+        string path
+        string mime_type
+        integer size
+        string alt_text
+        timestamp created_at
+        timestamp updated_at
     }
 ```
 
