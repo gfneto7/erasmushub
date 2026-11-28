@@ -53,9 +53,7 @@ Todas as contas foram criadas via `DatabaseSeeder` com a palavra-passe padrão: 
 
 O modelo relacional segue a notação formal **Crow's Foot (Pé de Galinha)**, com integridade referencial estrita e relações explícitas entre utilizadores, papéis, categorias, cidades e guias:
 
-<p align="center">
-  <img src="docs/erd-diagram.svg" alt="Diagrama Entidade-Relacionamento ErasmusHub (Notação Crow's Foot)" width="100%">
-</p>
+
 
 ### Definição Mermaid (Notação Crow's Foot):
 ```mermaid
