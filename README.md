@@ -53,9 +53,7 @@ Todas as contas foram criadas via `DatabaseSeeder` com a palavra-passe padrão: 
 
 O modelo relacional segue a notação formal **Crow's Foot (Pé de Galinha)**, com integridade referencial estrita e relações explícitas entre utilizadores, papéis, categorias, cidades e guias:
 
-
-
-### Definição Mermaid (Notação Crow's Foot):
+### Notação Crow's Foot:
 ```mermaid
 erDiagram
     ROLES ||--o{ USERS : "tem"
