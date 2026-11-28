@@ -53,82 +53,88 @@ Todas as contas foram criadas via `DatabaseSeeder` com a palavra-passe padrão: 
 
 ```mermaid
 erDiagram
-    ROLES ||--o{ USERS : "atribui_a"
-    USERS ||--o{ GUIDES : "autor_de"
+    ROLES ||--o{ USERS : "tem"
+    USERS ||--o{ GUIDES : "escreve"
     CATEGORIES ||--o{ GUIDES : "classifica"
-    COUNTRIES ||--o{ CITIES : "pertence_a"
+    COUNTRIES ||--o{ CITIES : "contem"
     CITIES ||--o{ GUIDES : "localiza"
     GUIDES ||--o| IMAGES : "possui"
 
     ROLES {
         bigint id PK
-        string name UK "registered | editor | admin"
+        string name
     }
 
     USERS {
         bigint id PK
+        bigint role_id FK
         string name
-        string email UK
-        string password "hashed (bcrypt)"
-        bigint role_id FK "restrictOnDelete"
-        boolean is_active "default true"
+        string email
+        string password
+        boolean is_active
         timestamp email_verified_at
-        timestamps created_at_updated_at
+        timestamp created_at
+        timestamp updated_at
     }
 
     COUNTRIES {
         bigint id PK
-        string name UK
-        string code UK "PT, ES, HR, FR, DE, IT..."
+        string name
+        string code
         string flag_emoji
-        string currency "EUR, CZK..."
-        timestamps created_at_updated_at
+        string currency
+        timestamp created_at
+        timestamp updated_at
     }
 
     CITIES {
         bigint id PK
-        bigint country_id FK "cascadeOnDelete"
+        bigint country_id FK
         string name
-        string slug UK
+        string slug
         decimal latitude
         decimal longitude
         string main_university
         text description
-        string cost_of_living "Low, Medium, High"
-        timestamps created_at_updated_at
+        string cost_of_living
+        timestamp created_at
+        timestamp updated_at
     }
 
     CATEGORIES {
         bigint id PK
-        string name UK
-        string slug UK
+        string name
+        string slug
         text description
-        timestamps created_at_updated_at
+        timestamp created_at
+        timestamp updated_at
     }
 
     GUIDES {
         bigint id PK
+        bigint category_id FK
+        bigint author_id FK
+        bigint city_id FK
         string title
-        string slug UK
-        string summary "max 500"
-        longtext content "sanitized HTML"
-        bigint category_id FK "restrictOnDelete"
-        bigint city_id FK "nullOnDelete"
-        bigint author_id FK "restrictOnDelete"
-        string city "Lisboa, Zagreb, Porto..."
-        enum status "draft | published"
+        string slug
+        string summary
+        text content
+        string city
+        string status
         timestamp published_at
-        timestamps created_at_updated_at
+        timestamp created_at
+        timestamp updated_at
     }
 
     IMAGES {
         bigint id PK
-        bigint guide_id FK "UK, cascadeOnDelete"
+        bigint guide_id FK
         string path
-        string mime_type "image/jpeg, png, webp"
-        unsigned_int size "bytes"
+        string mime_type
+        integer size
         string alt_text
-        timestamps created_at_updated_at
+        timestamp created_at
+        timestamp updated_at
     }
 ```
 
