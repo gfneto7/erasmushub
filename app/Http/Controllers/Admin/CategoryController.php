@@ -12,9 +12,7 @@ use Illuminate\View\View;
 
 class CategoryController extends Controller
 {
-    /**
-     * Display listing of categories with guide counts.
-     */
+    // Listagem de categorias com contagem de guias associados
     public function index(): View
     {
         Gate::authorize('viewAny', Category::class);
@@ -26,9 +24,7 @@ class CategoryController extends Controller
         return view('admin.categories.index', compact('categories'));
     }
 
-    /**
-     * Show form for creating a category.
-     */
+    // Formulário de criação de categoria
     public function create(): View
     {
         Gate::authorize('create', Category::class);
@@ -36,9 +32,7 @@ class CategoryController extends Controller
         return view('admin.categories.create');
     }
 
-    /**
-     * Store a newly created category.
-     */
+    // Gravação da nova categoria
     public function store(Request $request): RedirectResponse
     {
         Gate::authorize('create', Category::class);
@@ -58,9 +52,7 @@ class CategoryController extends Controller
             ->with('status', __('Category created successfully.'));
     }
 
-    /**
-     * Show form for editing an existing category.
-     */
+    // Formulário de edição de categoria existente
     public function edit(Category $category): View
     {
         Gate::authorize('update', $category);
@@ -68,9 +60,7 @@ class CategoryController extends Controller
         return view('admin.categories.edit', compact('category'));
     }
 
-    /**
-     * Update an existing category.
-     */
+    // Atualização dos dados da categoria
     public function update(Request $request, Category $category): RedirectResponse
     {
         Gate::authorize('update', $category);
@@ -90,17 +80,15 @@ class CategoryController extends Controller
             ->with('status', __('Category updated successfully.'));
     }
 
-    /**
-     * Delete a category, strictly forbidding deletion if guides are assigned.
-     */
+    // Eliminação de categoria (com bloqueio estrito se tiver guias associados)
     public function destroy(Category $category): RedirectResponse
     {
         Gate::authorize('delete', $category);
 
-        // Section 5 Requirement: Proibir a exclusão de uma categoria enquanto ela contiver notícias/guias
+        // Proíbe a exclusão de uma categoria enquanto ela contiver notícias/guias
         if ($category->guides()->exists()) {
             return redirect()->route('admin.categories.index')
-                ->with('error', __('Cannot delete category because it contains associated guides.'));
+                ->with('error', __('Cannot delete category because it contains associated guides. Reassign or delete the guides first.'));
         }
 
         $category->delete();

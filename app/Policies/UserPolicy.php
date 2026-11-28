@@ -18,7 +18,7 @@ class UserPolicy
 
     public function toggleActive(User $user, User $model): bool
     {
-        // Admin cannot deactivate their own account
+        // O administrador não pode desativar a sua própria conta
         return $user->isAdmin() && $user->id !== $model->id;
     }
 }

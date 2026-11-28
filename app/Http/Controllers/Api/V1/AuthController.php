@@ -11,18 +11,7 @@ use Illuminate\Validation\ValidationException;
 
 class AuthController extends Controller
 {
-    /**
-     * Issue a Sanctum API token for a user.
-     *
-     * POST /api/v1/login
-     * Body: { "email": "...", "password": "...", "device_name": "Postman" }
-     * Returns: { "token": "...", "user": { ... } }
-     *
-     * This endpoint allows editors/admins to authenticate and receive a token
-     * for use in Postman/Bruno to test POST, PATCH and DELETE guide endpoints.
-     *
-     * Status 200 on success, 422 on validation failure.
-     */
+    // Emissão de token Sanctum para autenticação e testes da API (ex: Postman/Bruno)
     public function login(Request $request): JsonResponse
     {
         $request->validate([
@@ -48,7 +37,7 @@ class AuthController extends Controller
 
         $deviceName = $request->device_name ?? 'api-client';
 
-        // Revoke existing tokens for this device to avoid token proliferation
+        // Revoga tokens anteriores deste dispositivo para evitar acumulação
         $user->tokens()->where('name', $deviceName)->delete();
 
         $token = $user->createToken($deviceName)->plainTextToken;
@@ -65,13 +54,7 @@ class AuthController extends Controller
         ], 200, ['Content-Type' => 'application/json']);
     }
 
-    /**
-     * Revoke current token (logout from API).
-     *
-     * POST /api/v1/logout
-     * Header: Authorization: Bearer <token>
-     * Status 200 on success.
-     */
+    // Revogação do token ativo (logout da API)
     public function logout(Request $request): JsonResponse
     {
         $request->user()->currentAccessToken()->delete();

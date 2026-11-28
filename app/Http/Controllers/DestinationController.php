@@ -11,15 +11,13 @@ use Illuminate\View\View;
 
 class DestinationController extends Controller
 {
-    /**
-     * Display Erasmus destinations explorer with live weather and 7-day forecast.
-     */
+    // Explorador de destinos Erasmus com previsão meteorológica e guias locais
     public function index(Request $request, WeatherService $weatherService): View
     {
         $countries = Country::with(['cities'])->orderBy('name')->get();
         $allCities = City::with('country')->orderBy('name')->get();
 
-        // Selected city or default to Lisboa (or first city)
+        // Cidade selecionada ou pré-definida para Lisboa
         $selectedCitySlug = $request->query('city', 'lisboa');
         $currentCity = City::with('country')
             ->where('slug', $selectedCitySlug)
@@ -32,7 +30,7 @@ class DestinationController extends Controller
         if ($currentCity) {
             $weather = $weatherService->getWeatherForCity($currentCity->name);
 
-            // Fetch published guides for this city (either by city_id or city name string)
+            // Guias publicados para esta cidade (por id ou nome da cidade)
             $cityGuides = Guide::query()
                 ->published()
                 ->with(['category', 'author', 'image'])

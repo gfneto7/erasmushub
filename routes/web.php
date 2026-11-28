@@ -11,25 +11,17 @@ use App\Http\Controllers\LocaleController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
-/*
-|--------------------------------------------------------------------------
-| Public Routes
-|--------------------------------------------------------------------------
-*/
+// Rotas públicas
 Route::get('/', HomeController::class)->name('home');
 Route::get('/destinations', [DestinationController::class, 'index'])->name('destinations.index');
 Route::get('/guides', [GuideController::class, 'index'])->name('guides.index');
 Route::get('/guides/{slug}', [GuideController::class, 'show'])->name('guides.show');
 Route::get('/about', AboutController::class)->name('about');
 
-// Language Switcher (EN, PT, HR)
+// Alternador de idioma (EN, PT, HR)
 Route::get('/locale/{locale}', [LocaleController::class, 'switch'])->name('locale.switch');
 
-/*
-|--------------------------------------------------------------------------
-| Authenticated User Profile & Dashboard
-|--------------------------------------------------------------------------
-*/
+// Perfil e painel de utilizador autenticado
 Route::middleware(['auth'])->group(function () {
     Route::get('/dashboard', function () {
         if (Auth::user()->canManageGuides()) {
@@ -44,23 +36,19 @@ Route::middleware(['auth'])->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
-/*
-|--------------------------------------------------------------------------
-| CMS & Administration (Protected by Auth & Policies)
-|--------------------------------------------------------------------------
-*/
+// Painel de administração e CMS (protegido por autenticação e policies)
 Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () {
-    // Guides Management (Editors & Admins)
+    // Gestão de guias (editores e administradores)
     Route::resource('guides', AdminGuideController::class);
 
-    // Categories Management (Admins)
+    // Gestão de categorias (administradores)
     Route::resource('categories', AdminCategoryController::class)->except(['show']);
 
-    // User Management (Admins)
+    // Gestão de utilizadores e funções (administradores)
     Route::controller(AdminUserController::class)->prefix('users')->name('users.')->group(function () {
         Route::get('/', 'index')->name('index');
         Route::get('/{user}/edit', 'edit')->name('edit');
-        Route::patch('/{user}', 'update')->name('update');
+        Route::match(['put', 'patch'], '/{user}', 'update')->name('update');
         Route::patch('/{user}/toggle-active', 'toggleActive')->name('toggle-active');
     });
 });

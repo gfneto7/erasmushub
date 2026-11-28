@@ -18,9 +18,7 @@ use Illuminate\View\View;
 
 class GuideController extends Controller
 {
-    /**
-     * Display listing of guides for CMS.
-     */
+    // Listagem de guias no painel de administração (CMS)
     public function index(Request $request): View
     {
         Gate::authorize('viewAny', Guide::class);
@@ -34,7 +32,7 @@ class GuideController extends Controller
             ->with(['category', 'author', 'image'])
             ->latest();
 
-        // If editor, only view their own guides
+        // Se for editor, visualiza apenas os seus próprios guias
         if (! $user->isAdmin()) {
             $query->where('author_id', $user->id);
         }
@@ -60,9 +58,7 @@ class GuideController extends Controller
         return view('admin.guides.index', compact('guides', 'categories', 'search', 'status', 'categoryId'));
     }
 
-    /**
-     * Show form for creating a new guide.
-     */
+    // Formulário de criação de um novo guia
     public function create(): View
     {
         Gate::authorize('create', Guide::class);
@@ -73,9 +69,7 @@ class GuideController extends Controller
         return view('admin.guides.create', compact('categories', 'cities'));
     }
 
-    /**
-     * Store a newly created guide with validation, HTML sanitization, and transaction.
-     */
+    // Grava um novo guia com validação, sanitização de HTML e transação
     public function store(Request $request): RedirectResponse
     {
         Gate::authorize('create', Guide::class);
@@ -101,10 +95,10 @@ class GuideController extends Controller
             }
         }
 
-        // Clean & sanitize HTML content (protecting against XSS)
+        // Limpeza e sanitização de HTML para proteção contra ataques XSS
         $cleanContent = strip_tags($validated['content'], '<p><br><strong><em><b><i><u><h2><h3><h4><ul><ol><li><a><blockquote>');
 
-        // Generate a unique slug
+        // Geração de slug único para o URL amigável
         $baseSlug = Str::slug($validated['title']);
         $slug = $baseSlug;
         $counter = 1;
@@ -113,7 +107,7 @@ class GuideController extends Controller
             $counter++;
         }
 
-        // Use database transaction as required when creating multiple related records (Guide + Image)
+        // Transação de base de dados para garantir integridade entre o guia e a imagem
         DB::transaction(function () use ($validated, $slug, $cleanContent, $request, $selectedCity) {
             $guide = Guide::forceCreate([
                 'title' => $validated['title'],
@@ -146,9 +140,7 @@ class GuideController extends Controller
             ->with('status', __('Guide created successfully.'));
     }
 
-    /**
-     * Show guide detail in admin context (redirects to public view).
-     */
+    // Redireciona a visualização para a rota pública do guia
     public function show(Guide $guide): RedirectResponse
     {
         Gate::authorize('update', $guide);
@@ -156,9 +148,7 @@ class GuideController extends Controller
         return redirect()->route('guides.show', $guide->slug);
     }
 
-    /**
-     * Show form for editing an existing guide.
-     */
+    // Formulário de edição de um guia existente
     public function edit(Guide $guide): View
     {
         Gate::authorize('update', $guide);
@@ -169,9 +159,7 @@ class GuideController extends Controller
         return view('admin.guides.edit', compact('guide', 'categories', 'cities'));
     }
 
-    /**
-     * Update an existing guide.
-     */
+    // Atualização de um guia existente
     public function update(Request $request, Guide $guide): RedirectResponse
     {
         Gate::authorize('update', $guide);
@@ -200,7 +188,7 @@ class GuideController extends Controller
         $cleanContent = strip_tags($validated['content'], '<p><br><strong><em><b><i><u><h2><h3><h4><ul><ol><li><a><blockquote>');
 
         DB::transaction(function () use ($validated, $guide, $cleanContent, $request, $selectedCity) {
-            // Check if status changed to published for the first time
+            // Regista a data de publicação caso mude para publicado pela primeira vez
             $publishedAt = $guide->published_at;
             if ($validated['status'] === 'published' && ! $publishedAt) {
                 $publishedAt = now();
@@ -219,13 +207,13 @@ class GuideController extends Controller
                 'published_at' => $publishedAt,
             ]);
 
-            // Handle image removal
+            // Remoção de imagem existente solicitada pelo utilizador
             if ($request->boolean('remove_image') && $guide->image) {
                 Storage::disk('public')->delete($guide->image->path);
                 $guide->image->delete();
             }
 
-            // Handle new image upload
+            // Upload e substituição da nova imagem
             if ($request->hasFile('image')) {
                 if ($guide->image) {
                     Storage::disk('public')->delete($guide->image->path);
@@ -249,9 +237,7 @@ class GuideController extends Controller
             ->with('status', __('Guide updated successfully.'));
     }
 
-    /**
-     * Delete guide and its associated image.
-     */
+    // Elimina o guia e o ficheiro da imagem associada
     public function destroy(Guide $guide): RedirectResponse
     {
         Gate::authorize('delete', $guide);

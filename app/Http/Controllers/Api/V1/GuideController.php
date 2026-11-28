@@ -14,10 +14,7 @@ use Illuminate\Support\Str;
 
 class GuideController extends Controller
 {
-    /**
-     * Retrieve published guides with pagination, search, category, and city filters.
-     * Status 200.
-     */
+    // Recupera lista de guias publicados com paginação e filtros (search, category_id, city, per_page)
     public function index(Request $request): JsonResponse
     {
         $search = $request->query('search');
@@ -66,10 +63,7 @@ class GuideController extends Controller
         ], 200, ['Content-Type' => 'application/json']);
     }
 
-    /**
-     * Retrieve single published guide.
-     * Prevents access to unpublished/draft guides (returns 404).
-     */
+    // Recupera um único guia publicado (bloqueia o acesso a rascunhos retornando 404)
     public function show(string $id): JsonResponse
     {
         $guide = Guide::with(['category', 'author:id,name', 'image'])
@@ -88,10 +82,7 @@ class GuideController extends Controller
         ], 200, ['Content-Type' => 'application/json']);
     }
 
-    /**
-     * Create a new guide via API with authorization and validation.
-     * Status 201 on success, 400 on validation failure, 401/403 on authorization failure.
-     */
+    // Criação de um novo guia via API com autorização e validação
     public function store(Request $request): JsonResponse
     {
         $user = Auth::user();
@@ -156,10 +147,7 @@ class GuideController extends Controller
         ], 201, ['Content-Type' => 'application/json']);
     }
 
-    /**
-     * Update an existing guide via API.
-     * Status 200 on success, 400 on validation failure, 403 on forbidden, 404 on not found.
-     */
+    // Atualização de um guia existente via API
     public function update(Request $request, string $id): JsonResponse
     {
         $user = Auth::user();
@@ -221,10 +209,7 @@ class GuideController extends Controller
         ], 200, ['Content-Type' => 'application/json']);
     }
 
-    /**
-     * Delete guide via API.
-     * Status 204 with NO body as required by the specification.
-     */
+    // Eliminação de um guia via API (resposta 204 sem corpo)
     public function destroy(string $id): Response|JsonResponse
     {
         $user = Auth::user();
@@ -252,7 +237,7 @@ class GuideController extends Controller
 
         $guide->delete();
 
-        // 204 No Content response has NO body
+        // Resposta 204 No Content sem corpo conforme especificação HTTP
         return response()->noContent();
     }
 }

@@ -12,9 +12,7 @@ use Illuminate\Support\Str;
 
 class WeatherService
 {
-    /**
-     * Fallback approximate coordinates for well-known Erasmus cities.
-     */
+    // Coordenadas aproximadas para as cidades Erasmus mais conhecidas
     protected array $cityCoordinates = [
         'lisboa' => ['lat' => 38.7223, 'lon' => -9.1393, 'name' => 'Lisboa'],
         'lisbon' => ['lat' => 38.7223, 'lon' => -9.1393, 'name' => 'Lisboa'],
@@ -39,9 +37,7 @@ class WeatherService
         'praga' => ['lat' => 50.0755, 'lon' => 14.4378, 'name' => 'Praga'],
     ];
 
-    /**
-     * Map Open-Meteo WMO weather codes to human-readable description and icon.
-     */
+    // Mapeamento dos códigos WMO da Open-Meteo para descrição e ícone
     protected array $weatherCodes = [
         0 => ['desc' => 'Clear sky', 'icon' => '☀️'],
         1 => ['desc' => 'Mainly clear', 'icon' => '🌤️'],
@@ -64,15 +60,13 @@ class WeatherService
         95 => ['desc' => 'Thunderstorm', 'icon' => '⛈️'],
     ];
 
-    /**
-     * Resolve latitude and longitude for a given city string or City model.
-     */
+    // Determina a latitude e longitude a partir do nome da cidade ou da base de dados
     protected function resolveCoordinates(string $city): ?array
     {
         $normalizedCity = strtolower(trim($city));
         $citySlug = Str::slug($city);
 
-        // 1. Try static map
+        // 1. Tenta encontrar no mapa estático de coordenadas
         if (isset($this->cityCoordinates[$normalizedCity])) {
             return $this->cityCoordinates[$normalizedCity];
         }
@@ -80,7 +74,7 @@ class WeatherService
             return $this->cityCoordinates[$citySlug];
         }
 
-        // 2. Try database
+        // 2. Tenta encontrar na tabela de cidades da base de dados
         $dbCity = City::where('slug', $citySlug)
             ->orWhere('name', 'like', "%{$city}%")
             ->first();
@@ -93,14 +87,11 @@ class WeatherService
             ];
         }
 
-        // Return null if city coordinates cannot be verified
+        // Retorna nulo caso não encontre as coordenadas da cidade
         return null;
     }
 
-    /**
-     * Get current weather and 7-day forecast for a given city name.
-     * Handles timeout (3s), caching (30m), and failure fallbacks.
-     */
+    // Obtém o clima atual e previsão a 7 dias com timeout de 3s, cache de 30m e tolerância a falhas
     public function getWeatherForCity(?string $city): ?array
     {
         if (! $city) {
@@ -115,7 +106,7 @@ class WeatherService
         $normalizedCity = strtolower(trim($coords['name']));
         $cacheKey = 'weather_city_extended_' . $normalizedCity;
 
-        // Check cache first
+        // Verifica primeiro se os dados já estão em cache
         if (Cache::has($cacheKey)) {
             $cached = Cache::get($cacheKey);
             $cached['from_cache'] = true;
@@ -123,7 +114,7 @@ class WeatherService
         }
 
         try {
-            // Requirement: Set timeouts (3 seconds) to avoid hanging
+            // Timeout de 3 segundos para evitar bloqueios caso o serviço externo demore
             $response = Http::timeout(3)
                 ->get('https://api.open-meteo.com/v1/forecast', [
                     'latitude' => $coords['lat'],
@@ -134,23 +125,23 @@ class WeatherService
                 ]);
 
             if (! $response->successful()) {
-                Log::warning("Open-Meteo returned status {$response->status()} for city {$city}");
-                return $this->getFallbackData($coords['name'], 'Service returned error code ' . $response->status());
+                Log::warning("Open-Meteo devolveu código {$response->status()} para a cidade {$city}");
+                return $this->getFallbackData($coords['name'], 'O serviço externo retornou erro: ' . $response->status());
             }
 
             $data = $response->json();
 
-            // Requirement: Validate expected response structure and required fields
+            // Validação da estrutura de resposta e campos obrigatórios
             if (! isset($data['current']) || ! isset($data['current']['temperature_2m'])) {
-                Log::warning("Open-Meteo response missing required fields for city {$city}: " . json_encode($data));
-                return $this->getFallbackData($coords['name'], 'Incomplete weather data structure');
+                Log::warning("Open-Meteo com campos em falta para a cidade {$city}: " . json_encode($data));
+                return $this->getFallbackData($coords['name'], 'Estrutura de dados meteorológicos incompleta');
             }
 
             $current = $data['current'];
             $weatherCode = $current['weather_code'] ?? 0;
             $weatherMeta = $this->weatherCodes[$weatherCode] ?? ['desc' => 'Partly cloudy', 'icon' => '⛅'];
 
-            // Process 7-day forecast
+            // Processamento da previsão meteorológica a 7 dias
             $dailyForecast = [];
             if (isset($data['daily']) && isset($data['daily']['time'])) {
                 $days = $data['daily']['time'];
@@ -190,20 +181,18 @@ class WeatherService
                 'from_cache' => false,
             ];
 
-            // Cache for 30 minutes to avoid unnecessary repeated calls
+            // Guarda em cache por 30 minutos para evitar chamadas repetidas desnecessárias
             Cache::put($cacheKey, $result, now()->addMinutes(30));
 
             return $result;
         } catch (Exception $e) {
-            Log::error("WeatherService exception for city {$city}: " . $e->getMessage());
+            Log::error("Exceção no WeatherService para a cidade {$city}: " . $e->getMessage());
 
-            return $this->getFallbackData($coords['name'], 'Weather service connection timed out or unreachable');
+            return $this->getFallbackData($coords['name'], 'O serviço meteorológico excedeu o tempo limite ou está inacessível');
         }
     }
 
-    /**
-     * Fallback data in case of error, maintaining graceful UI.
-     */
+    // Dados de contingência (fallback) em caso de falha do serviço externo
     protected function getFallbackData(string $cityName, string $errorMessage): array
     {
         return [

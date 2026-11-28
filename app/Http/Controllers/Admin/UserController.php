@@ -13,9 +13,7 @@ use Illuminate\View\View;
 
 class UserController extends Controller
 {
-    /**
-     * Display list of users with search and role filters.
-     */
+    // Listagem de utilizadores com filtros de pesquisa, papel e estado
     public function index(Request $request): View
     {
         Gate::authorize('viewAny', User::class);
@@ -49,9 +47,7 @@ class UserController extends Controller
         return view('admin.users.index', compact('users', 'roles', 'search', 'roleId', 'status'));
     }
 
-    /**
-     * Show form to edit user role and active state.
-     */
+    // Formulário para alterar o papel e permissões do utilizador
     public function edit(User $user): View
     {
         Gate::authorize('update', $user);
@@ -61,9 +57,7 @@ class UserController extends Controller
         return view('admin.users.edit', compact('user', 'roles'));
     }
 
-    /**
-     * Update user role.
-     */
+    // Atualização do papel do utilizador
     public function update(Request $request, User $user): RedirectResponse
     {
         Gate::authorize('update', $user);
@@ -72,7 +66,7 @@ class UserController extends Controller
             'role_id' => ['required', 'exists:roles,id'],
         ]);
 
-        // Prevent admin from removing their own admin role
+        // Impede que um administrador remova a sua própria função de admin
         if ($user->id === Auth::id() && $user->isAdmin()) {
             $adminRole = Role::where('name', 'admin')->first();
             if ((int) $validated['role_id'] !== $adminRole->id) {
@@ -88,9 +82,7 @@ class UserController extends Controller
             ->with('status', __('User updated successfully.'));
     }
 
-    /**
-     * Toggle active/inactive state of a user.
-     */
+    // Ativação ou desativação da conta do utilizador
     public function toggleActive(User $user): RedirectResponse
     {
         Gate::authorize('toggleActive', $user);
@@ -98,7 +90,10 @@ class UserController extends Controller
         $user->is_active = ! $user->is_active;
         $user->save();
 
-        return redirect()->route('admin.users.index')
-            ->with('status', __('User status toggled successfully.'));
+        $message = $user->is_active
+            ? __('User account activated successfully.')
+            : __('User account deactivated successfully.');
+
+        return redirect()->route('admin.users.index')->with('status', $message);
     }
 }

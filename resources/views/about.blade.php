@@ -6,7 +6,7 @@
     </x-slot>
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10">
-        <!-- Overview Card -->
+        <!-- Visão Geral do Projeto -->
         <div class="bg-white rounded-3xl p-8 sm:p-12 shadow-sm border border-gray-200">
             <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200 mb-4">
                 🎓 ErasmusHub &bull; Project Overview
@@ -38,7 +38,7 @@
             </div>
         </div>
 
-        <!-- 5 Key Pillars / Features -->
+        <!-- Pilares e Funcionalidades Principais -->
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             <div class="bg-white rounded-3xl p-6 shadow-sm border border-gray-200 flex flex-col justify-between">
                 <div>
@@ -113,7 +113,7 @@
             </div>
         </div>
 
-        <!-- API Testing & JSON Schema Demo Section -->
+        <!-- Secção de Testes da API e Demonstração do JSON Schema -->
         <div class="bg-white rounded-3xl p-8 shadow-sm border border-gray-200">
             <h3 class="text-xl font-bold text-gray-900 mb-2">
                 🔌 {{ __('Own REST API & JSON Schema Documentation') }}

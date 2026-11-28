@@ -11,9 +11,7 @@ use Illuminate\View\View;
 
 class GuideController extends Controller
 {
-    /**
-     * Display a paginated listing of published guides with search & category filters.
-     */
+    // Listagem pública paginada de guias publicados com pesquisa e filtros
     public function index(Request $request): View
     {
         $search = $request->query('search');
@@ -59,19 +57,17 @@ class GuideController extends Controller
         return view('guides.index', compact('guides', 'categories', 'cities', 'search', 'categorySlug', 'city'));
     }
 
-    /**
-     * Display a specific guide.
-     */
+    // Apresentação detalhada de um guia individual
     public function show(string $slug, WeatherService $weatherService): View
     {
         $guide = Guide::where('slug', $slug)
             ->with(['category', 'author', 'image', 'destinationCity'])
             ->firstOrFail();
 
-        // Check view authorization (drafts can only be seen by author or admin)
+        // Verificação de autorização (rascunhos só são visíveis pelo autor ou administrador)
         Gate::authorize('view', $guide);
 
-        // Fetch live weather from external API for this guide's city
+        // Obtenção da meteorologia em tempo real via serviço externo
         $cityName = $guide->destinationCity?->name ?? $guide->city;
         if (! $cityName && $guide->title) {
             foreach (['lisboa', 'porto', 'coimbra', 'braga', 'madrid', 'barcelona', 'valencia', 'paris', 'lyon', 'roma', 'bolonha', 'berlim', 'munique', 'zagreb', 'split', 'dubrovnik', 'praga'] as $c) {

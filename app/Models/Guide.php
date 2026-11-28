@@ -49,12 +49,10 @@ class Guide extends Model
         return $this->hasOne(Image::class);
     }
 
-    /**
-     * URL completa da imagem do guia (comportamento idêntico ao FunShirt).
-     * 1. Se tem imagem carregada no disco public pelo CMS, usa essa.
-     * 2. Se tem cidade associada e existe foto local do monumento, usa essa.
-     * 3. Caso contrário, devolve a imagem padrão de guia.
-     */
+    // Devolve o URL da imagem do guia:
+    // 1. Imagem enviada no CMS (storage público)
+    // 2. Foto local do destino/cidade
+    // 3. Imagem padrão
     public function getImageFullUrlAttribute(): string
     {
         if ($this->image && \Illuminate\Support\Facades\Storage::disk('public')->exists($this->image->path)) {
@@ -87,10 +85,7 @@ class Guide extends Model
         return $query->where('status', 'published');
     }
 
-    /**
-     * Auto-traduz o título e resumo do guia para as restantes línguas
-     * sempre que um novo guia é criado ou atualizado.
-     */
+    // Tradução automática de novos guias para os restantes idiomas suportados
     protected static function booted(): void
     {
         static::saved(function (Guide $guide) {

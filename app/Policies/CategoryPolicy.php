@@ -7,9 +7,7 @@ use App\Models\User;
 
 class CategoryPolicy
 {
-    /**
-     * Categories can be browsed by anyone in public, but CMS list is for staff.
-     */
+    // A gestão de categorias no CMS é restrita a administradores
     public function viewAny(User $user): bool
     {
         return $user->isAdmin();

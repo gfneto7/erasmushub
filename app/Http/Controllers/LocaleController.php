@@ -9,9 +9,7 @@ use Illuminate\Support\Facades\Session;
 
 class LocaleController extends Controller
 {
-    /**
-     * Switch application locale.
-     */
+    // Altera o idioma ativo da aplicação e guarda na sessão
     public function switch(string $locale): RedirectResponse
     {
         if (in_array($locale, SetLocale::SUPPORTED_LOCALES, true)) {

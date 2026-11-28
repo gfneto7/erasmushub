@@ -8,9 +8,7 @@ use Illuminate\Http\Request;
 
 class SchemaController extends Controller
 {
-    /**
-     * Demonstrates JSON Schema compliance verification for valid and invalid payloads.
-     */
+    // Validação formal de payload contra a especificação JSON Schema (Draft 2020-12)
     public function validatePayload(Request $request): JsonResponse
     {
         $schemaPath = public_path('schemas/guide-schema.json');
@@ -26,14 +24,14 @@ class SchemaController extends Controller
 
         $errors = [];
 
-        // Check required fields
+        // Verificação dos campos obrigatórios
         foreach ($schema['required'] as $requiredField) {
             if (! array_key_exists($requiredField, $payload) || $payload[$requiredField] === null || $payload[$requiredField] === '') {
                 $errors[] = "Missing required field: '{$requiredField}'";
             }
         }
 
-        // Validate properties
+        // Validação das propriedades e tipos
         foreach ($payload as $key => $value) {
             if (! isset($schema['properties'][$key])) {
                 if ($schema['additionalProperties'] === false) {
@@ -44,7 +42,7 @@ class SchemaController extends Controller
 
             $rules = $schema['properties'][$key];
 
-            // Type checking
+            // Validação de tipos de dados
             if (isset($rules['type'])) {
                 $expected = $rules['type'];
                 $actual = gettype($value);
@@ -55,7 +53,7 @@ class SchemaController extends Controller
                 }
             }
 
-            // String lengths
+            // Comprimento mínimo e máximo de texto
             if (is_string($value)) {
                 if (isset($rules['minLength']) && mb_strlen($value) < $rules['minLength']) {
                     $errors[] = "Field '{$key}' is too short (min {$rules['minLength']} characters).";
@@ -65,7 +63,7 @@ class SchemaController extends Controller
                 }
             }
 
-            // Enum check
+            // Verificação de valores permitidos (enum)
             if (isset($rules['enum']) && ! in_array($value, $rules['enum'], true)) {
                 $errors[] = "Field '{$key}' must be one of: " . implode(', ', $rules['enum']) . ".";
             }
