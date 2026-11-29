@@ -44,7 +44,7 @@
                 <label for="title" class="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-1">
                     {{ __('Title') }} <span class="text-rose-500">*</span>
                 </label>
-                <input type="text" name="title" id="title" value="{{ old('title', $guide->title) }}" required class="w-full text-base rounded-xl border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 shadow-sm">
+                <input type="text" name="title" id="title" value="{{ old('title', __($guide->title)) }}" required class="w-full text-base rounded-xl border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 shadow-sm">
                 @error('title')
                     <p class="text-xs text-rose-600 mt-1">{{ $message }}</p>
                 @enderror
@@ -107,7 +107,7 @@
                 <label for="summary" class="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-1">
                     {{ __('Summary') }} ({{ __('Introductory excerpt, max 500 chars') }}) <span class="text-rose-500">*</span>
                 </label>
-                <textarea name="summary" id="summary" rows="3" required maxlength="500" class="w-full text-sm rounded-xl border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 shadow-sm">{{ old('summary', $guide->summary) }}</textarea>
+                <textarea name="summary" id="summary" rows="3" required maxlength="500" class="w-full text-sm rounded-xl border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 shadow-sm">{{ old('summary', __($guide->summary)) }}</textarea>
                 @error('summary')
                     <p class="text-xs text-rose-600 mt-1">{{ $message }}</p>
                 @enderror
@@ -128,7 +128,7 @@
                     <button type="button" onclick="insertTag('<ul>\n  <li>', '</li>\n</ul>')" class="px-2 py-1 bg-white border border-gray-200 rounded hover:bg-gray-100">&bull; {{ __('List') }}</button>
                     <button type="button" onclick="insertTag('<blockquote>', '</blockquote>')" class="px-2 py-1 bg-white border border-gray-200 rounded hover:bg-gray-100">&ldquo; {{ __('Quote') }}</button>
                 </div>
-                <textarea name="content" id="guide_content" rows="12" required class="w-full text-sm font-mono rounded-b-xl border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 shadow-sm">{{ old('content', $guide->content) }}</textarea>
+                <textarea name="content" id="guide_content" rows="12" required class="w-full text-sm font-mono rounded-b-xl border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 shadow-sm">{{ old('content', __($guide->content)) }}</textarea>
                 @error('content')
                     <p class="text-xs text-rose-600 mt-1">{{ $message }}</p>
                 @enderror

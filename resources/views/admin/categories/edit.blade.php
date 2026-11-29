@@ -20,7 +20,7 @@
                 <label for="name" class="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-1">
                     {{ __('Category Name') }} <span class="text-rose-500">*</span>
                 </label>
-                <input type="text" name="name" id="name" value="{{ old('name', $category->name) }}" required class="w-full text-base rounded-xl border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 shadow-sm">
+                <input type="text" name="name" id="name" value="{{ old('name', __($category->name)) }}" required class="w-full text-base rounded-xl border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 shadow-sm">
                 @error('name')
                     <p class="text-xs text-rose-600 mt-1">{{ $message }}</p>
                 @enderror
@@ -31,7 +31,7 @@
                 <label for="description" class="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-1">
                     {{ __('Description') }}
                 </label>
-                <textarea name="description" id="description" rows="4" class="w-full text-sm rounded-xl border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 shadow-sm" placeholder="{{ __('Short description of what guides belong to this category...') }}">{{ old('description', $category->description) }}</textarea>
+                <textarea name="description" id="description" rows="4" class="w-full text-sm rounded-xl border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 shadow-sm" placeholder="{{ __('Short description of what guides belong to this category...') }}">{{ old('description', __($category->description)) }}</textarea>
                 @error('description')
                     <p class="text-xs text-rose-600 mt-1">{{ $message }}</p>
                 @enderror
