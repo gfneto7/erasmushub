@@ -7,20 +7,20 @@ use App\Models\User;
 
 class GuidePolicy
 {
-    // Verifica se o utilizador pode visualizar a listagem de guias no painel de administração
+    // Check if user can view guide list in administrative dashboard
     public function viewAny(User $user): bool
     {
         return $user->isAdmin() || $user->isEditor();
     }
 
-    // Verifica se o utilizador pode visualizar o guia (rascunhos só são visíveis pelo autor ou admin)
+    // Check if user can view guide (drafts are only visible to author or admin)
     public function view(?User $user, Guide $guide): bool
     {
         if ($guide->status === 'published') {
             return true;
         }
 
-        // Rascunhos só podem ser visualizados pelo autor ou pelo administrador
+        // Drafts can only be viewed by the author or an administrator
         if (! $user) {
             return false;
         }
@@ -28,13 +28,13 @@ class GuidePolicy
         return $user->isAdmin() || $user->id === $guide->author_id;
     }
 
-    // Verifica se o utilizador tem permissão para criar novos guias
+    // Check if user has permission to create guides
     public function create(User $user): bool
     {
         return $user->isAdmin() || $user->isEditor();
     }
 
-    // Verifica se o utilizador pode editar o guia (admin pode tudo, editor apenas os seus próprios)
+    // Check if user can edit guide (admin can edit any, editor only their own)
     public function update(User $user, Guide $guide): bool
     {
         if ($user->isAdmin()) {
@@ -44,7 +44,7 @@ class GuidePolicy
         return $user->isEditor() && $user->id === $guide->author_id;
     }
 
-    // Verifica se o utilizador pode eliminar o guia (admin pode tudo, editor apenas os seus próprios)
+    // Check if user can delete guide (admin can delete any, editor only their own)
     public function delete(User $user, Guide $guide): bool
     {
         if ($user->isAdmin()) {

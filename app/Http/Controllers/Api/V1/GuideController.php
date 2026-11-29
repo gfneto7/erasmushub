@@ -14,7 +14,7 @@ use Illuminate\Support\Str;
 
 class GuideController extends Controller
 {
-    // Recupera lista de guias publicados com paginação e filtros (search, category_id, city, per_page)
+    // Retrieve paginated list of published guides with filters (search, category_id, city, per_page)
     public function index(Request $request): JsonResponse
     {
         $search = $request->query('search');
@@ -63,7 +63,7 @@ class GuideController extends Controller
         ], 200, ['Content-Type' => 'application/json']);
     }
 
-    // Recupera um único guia publicado (bloqueia o acesso a rascunhos retornando 404)
+    // Retrieve a single published guide (blocks draft access with 404)
     public function show(string $id): JsonResponse
     {
         $guide = Guide::with(['category', 'author:id,name', 'image'])
@@ -82,7 +82,7 @@ class GuideController extends Controller
         ], 200, ['Content-Type' => 'application/json']);
     }
 
-    // Criação de um novo guia via API com autorização e validação
+    // Create a new guide via API with authorization and validation
     public function store(Request $request): JsonResponse
     {
         $user = Auth::user();
@@ -147,7 +147,7 @@ class GuideController extends Controller
         ], 201, ['Content-Type' => 'application/json']);
     }
 
-    // Atualização de um guia existente via API
+    // Update an existing guide via API
     public function update(Request $request, string $id): JsonResponse
     {
         $user = Auth::user();
@@ -209,7 +209,7 @@ class GuideController extends Controller
         ], 200, ['Content-Type' => 'application/json']);
     }
 
-    // Eliminação de um guia via API (resposta 204 sem corpo)
+    // Delete a guide via API (204 No Content response)
     public function destroy(string $id): Response|JsonResponse
     {
         $user = Auth::user();
@@ -237,7 +237,7 @@ class GuideController extends Controller
 
         $guide->delete();
 
-        // Resposta 204 No Content sem corpo conforme especificação HTTP
+        // 204 No Content response without body according to HTTP spec
         return response()->noContent();
     }
 }

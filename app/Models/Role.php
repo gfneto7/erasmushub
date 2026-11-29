@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Role extends Model
 {
-    public $timestamps = false; // a tabela roles não tem created_at/updated_at
+    public $timestamps = false; // roles table does not use created_at / updated_at timestamps
 
     protected $fillable = ['name'];
 

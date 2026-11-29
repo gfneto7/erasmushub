@@ -13,15 +13,15 @@ class EnsureUserIsActive
     {
         $user = $request->user();
 
-        // Se há um utilizador autenticado mas a conta foi desativada,
-        // termina a sessão (inclusive sessões que já estavam abertas)
+        // If an authenticated user has been deactivated,
+        // invalidate session immediately (including active open sessions)
         if ($user && ! $user->is_active) {
             Auth::logout();
             $request->session()->invalidate();
             $request->session()->regenerateToken();
 
             return redirect()->route('login')->withErrors([
-                'email' => 'A tua conta está desativada. Contacta um administrador.',
+                'email' => __('Your account has been deactivated. Please contact an administrator.'),
             ]);
         }
 

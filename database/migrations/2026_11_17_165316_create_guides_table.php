@@ -19,7 +19,7 @@ return new class extends Migration
             $table->string('city')->nullable();
             $table->enum('status', ['draft', 'published'])->default('draft')->index();
             $table->timestamp('published_at')->nullable();
-            $table->timestamps(); // created_at e updated_at
+            $table->timestamps(); // created_at and updated_at
         });
     }
 

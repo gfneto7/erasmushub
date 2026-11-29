@@ -10,16 +10,16 @@ use Symfony\Component\HttpFoundation\Response;
 
 class SetLocale
 {
-    // Idiomas suportados pela aplicação
+    // Supported locales
     public const SUPPORTED_LOCALES = ['en', 'pt', 'hr'];
 
-    // Define o idioma ativo com base na sessão do utilizador ou preferência do navegador
+    // Set active locale based on user session or browser preference
     public function handle(Request $request, Closure $next): Response
     {
         $locale = Session::get('locale');
 
         if (! $locale || ! in_array($locale, self::SUPPORTED_LOCALES, true)) {
-            // Verifica a preferência indicada pelo navegador
+            // Check preferred browser language
             $preferred = $request->getPreferredLanguage(self::SUPPORTED_LOCALES);
             $locale = $preferred ?: config('app.locale', 'en');
             Session::put('locale', $locale);

@@ -11,17 +11,17 @@ use App\Http\Controllers\LocaleController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
-// Rotas públicas
+// Public routes
 Route::get('/', HomeController::class)->name('home');
 Route::get('/destinations', [DestinationController::class, 'index'])->name('destinations.index');
 Route::get('/guides', [GuideController::class, 'index'])->name('guides.index');
 Route::get('/guides/{slug}', [GuideController::class, 'show'])->name('guides.show');
 Route::get('/about', AboutController::class)->name('about');
 
-// Alternador de idioma (EN, PT, HR)
+// Language switcher (EN, PT, HR)
 Route::get('/locale/{locale}', [LocaleController::class, 'switch'])->name('locale.switch');
 
-// Perfil e painel de utilizador autenticado
+// Authenticated user profile and dashboard
 Route::middleware(['auth'])->group(function () {
     Route::get('/dashboard', function () {
         if (Auth::user()->canManageGuides()) {
@@ -36,15 +36,15 @@ Route::middleware(['auth'])->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
-// Painel de administração e CMS (protegido por autenticação e policies)
+// Administrative CMS panel (protected by authentication and policies)
 Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () {
-    // Gestão de guias (editores e administradores)
+    // Guide management (editors and administrators)
     Route::resource('guides', AdminGuideController::class);
 
-    // Gestão de categorias (administradores)
+    // Category management (administrators)
     Route::resource('categories', AdminCategoryController::class)->except(['show']);
 
-    // Gestão de utilizadores e funções (administradores)
+    // User and role management (administrators)
     Route::controller(AdminUserController::class)->prefix('users')->name('users.')->group(function () {
         Route::get('/', 'index')->name('index');
         Route::get('/{user}/edit', 'edit')->name('edit');

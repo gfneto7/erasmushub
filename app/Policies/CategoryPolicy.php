@@ -7,7 +7,7 @@ use App\Models\User;
 
 class CategoryPolicy
 {
-    // A gestão de categorias no CMS é restrita a administradores
+    // Category management in CMS is restricted to administrators
     public function viewAny(User $user): bool
     {
         return $user->isAdmin();

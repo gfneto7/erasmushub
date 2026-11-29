@@ -10,7 +10,7 @@ return new class extends Migration
     {
         Schema::table('users', function (Blueprint $table) {
             $table->foreignId('role_id')
-                ->default(1) // todos os novos registos ficam "registered"
+                ->default(1) // default new registrations to "registered"
                 ->after('email')
                 ->constrained('roles')
                 ->restrictOnDelete();

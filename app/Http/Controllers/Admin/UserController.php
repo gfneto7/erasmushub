@@ -13,7 +13,7 @@ use Illuminate\View\View;
 
 class UserController extends Controller
 {
-    // Listagem de utilizadores com filtros de pesquisa, papel e estado
+    // List users with search, role, and status filters
     public function index(Request $request): View
     {
         Gate::authorize('viewAny', User::class);
@@ -47,7 +47,7 @@ class UserController extends Controller
         return view('admin.users.index', compact('users', 'roles', 'search', 'roleId', 'status'));
     }
 
-    // Formulário para alterar o papel e permissões do utilizador
+    // Show form to modify user role and permissions
     public function edit(User $user): View
     {
         Gate::authorize('update', $user);
@@ -57,7 +57,7 @@ class UserController extends Controller
         return view('admin.users.edit', compact('user', 'roles'));
     }
 
-    // Atualização do papel do utilizador
+    // Update user role
     public function update(Request $request, User $user): RedirectResponse
     {
         Gate::authorize('update', $user);
@@ -66,7 +66,7 @@ class UserController extends Controller
             'role_id' => ['required', 'exists:roles,id'],
         ]);
 
-        // Impede que um administrador remova a sua própria função de admin
+        // Prevent administrator from revoking their own admin role
         if ($user->id === Auth::id() && $user->isAdmin()) {
             $adminRole = Role::where('name', 'admin')->first();
             if ((int) $validated['role_id'] !== $adminRole->id) {
@@ -82,7 +82,7 @@ class UserController extends Controller
             ->with('status', __('User updated successfully.'));
     }
 
-    // Ativação ou desativação da conta do utilizador
+    // Toggle user account active status
     public function toggleActive(User $user): RedirectResponse
     {
         Gate::authorize('toggleActive', $user);

@@ -60,7 +60,7 @@
         </div>
     </div>
 
-    <!-- Destaques meteorológicos em direto (integração com API externa) -->
+    <!-- Live Weather Highlights Bar (External API integration) -->
     <div class="bg-white border-b border-gray-200 py-6">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between mb-4">
@@ -106,7 +106,7 @@
         </div>
     </div>
 
-    <!-- Barra de categorias -->
+    <!-- Category Pills Bar -->
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div class="flex items-center justify-between mb-4">
             <h2 class="text-xl font-bold text-gray-900">{{ __('All Categories') }}</h2>
@@ -126,7 +126,7 @@
         </div>
     </div>
 
-    <!-- Secção de guias recentes -->
+    <!-- Latest Guides Section -->
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
         <div class="flex items-center justify-between mb-6">
             <div>
@@ -147,7 +147,7 @@
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 @foreach ($featuredGuides as $guide)
                     <div class="bg-white rounded-2xl shadow-sm border border-gray-200/80 overflow-hidden hover:shadow-md transition flex flex-col">
-                        <!-- Imagem do guia ou imagem padrão -->
+                        <!-- Guide image or default banner -->
                         <div class="h-48 w-full relative overflow-hidden bg-gray-100">
                             <img src="{{ $guide->image_full_url }}" alt="{{ $guide->title }}" class="w-full h-full object-cover">
                             <div class="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent"></div>
@@ -165,7 +165,7 @@
                             @endif
                         </div>
 
-                        <!-- Corpo do cartão -->
+                        <!-- Card Body -->
                         <div class="p-6 flex-grow flex flex-col justify-between">
                             <div>
                                 <h3 class="text-lg font-bold text-gray-900 hover:text-indigo-600 transition line-clamp-2">

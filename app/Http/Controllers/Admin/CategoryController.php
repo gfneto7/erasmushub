@@ -12,7 +12,7 @@ use Illuminate\View\View;
 
 class CategoryController extends Controller
 {
-    // Listagem de categorias com contagem de guias associados
+    // List categories with associated guide counts
     public function index(): View
     {
         Gate::authorize('viewAny', Category::class);
@@ -24,7 +24,7 @@ class CategoryController extends Controller
         return view('admin.categories.index', compact('categories'));
     }
 
-    // Formulário de criação de categoria
+    // Show category creation form
     public function create(): View
     {
         Gate::authorize('create', Category::class);
@@ -32,7 +32,7 @@ class CategoryController extends Controller
         return view('admin.categories.create');
     }
 
-    // Gravação da nova categoria
+    // Store a newly created category
     public function store(Request $request): RedirectResponse
     {
         Gate::authorize('create', Category::class);
@@ -52,7 +52,7 @@ class CategoryController extends Controller
             ->with('status', __('Category created successfully.'));
     }
 
-    // Formulário de edição de categoria existente
+    // Show edit form for an existing category
     public function edit(Category $category): View
     {
         Gate::authorize('update', $category);
@@ -60,7 +60,7 @@ class CategoryController extends Controller
         return view('admin.categories.edit', compact('category'));
     }
 
-    // Atualização dos dados da categoria
+    // Update category details
     public function update(Request $request, Category $category): RedirectResponse
     {
         Gate::authorize('update', $category);
@@ -80,12 +80,12 @@ class CategoryController extends Controller
             ->with('status', __('Category updated successfully.'));
     }
 
-    // Eliminação de categoria (com bloqueio estrito se tiver guias associados)
+    // Delete category (strictly blocked if associated guides exist)
     public function destroy(Category $category): RedirectResponse
     {
         Gate::authorize('delete', $category);
 
-        // Proíbe a exclusão de uma categoria enquanto ela contiver notícias/guias
+        // Prevent deleting a category while it still contains guides
         if ($category->guides()->exists()) {
             return redirect()->route('admin.categories.index')
                 ->with('error', __('Cannot delete category because it contains associated guides. Reassign or delete the guides first.'));

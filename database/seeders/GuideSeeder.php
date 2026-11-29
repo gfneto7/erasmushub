@@ -19,7 +19,7 @@ class GuideSeeder extends Seeder
         $categories = Category::pluck('id', 'slug');
         $authors = User::pluck('id', 'email');
 
-        // [Título, Resumo, Categoria, Cidade, Autor, Publicado?]
+        // [Title, Summary, Category, City, Author, Published?]
         $guides = [
             // ── PORTUGAL ─────────────────────────────────────────────────────────────
             [
@@ -86,7 +86,7 @@ class GuideSeeder extends Seeder
                 '<p>As Repúblicas de Coimbra são residências estudantis comunitárias autogeridas, históricas e únicas no mundo. Viver ou visitar uma República é uma oportunidade única para conhecer estudantes locais e mergulhar a fundo na cultura e história cívica da cidade.</p>'
             ],
 
-            // ── CROÁCIA ──────────────────────────────────────────────────────────────
+            // ── CROATIA ──────────────────────────────────────────────────────────────
             [
                 'ZET em Zagreb: como usar os elétricos e obter o passe mensal estudantil',
                 'Guia completo para andar de elétrico (tramway) em Zagreb, horários noturnos e como emitir o cartão ZET com desconto para estudantes.',
@@ -124,7 +124,7 @@ class GuideSeeder extends Seeder
                 '<p>Estudar em Split é combinar aulas de alto nível com um estilo de vida mediterrânico descontraído. A cidade tem um campus moderno (Campus Visoka) e uma vida social efervescente concentrada na famosa Riva e na praia de Bačvice.</p><p>A secção local da <strong>ESN Split</strong> organiza viagens regulares às ilhas de Hvar, Brač e Vis, além de visitas ao Parque Nacional de Krka.</p>'
             ],
 
-            // ── ESPANHA ──────────────────────────────────────────────────────────────
+            // ── SPAIN ──────────────────────────────────────────────────────────────
             [
                 'Abono Joven em Madrid: viagens ilimitadas por toda a comunidade a preço fixo',
                 'Como pedir a Tarjeta de Transporte Público (TTP) e usufruir de viagens ilimitadas em metro, comboio cercanías e autocarros em Madrid.',
@@ -162,7 +162,7 @@ class GuideSeeder extends Seeder
                 '<p>Valência é frequentemente eleita a cidade ideal para mobilidade Erasmus: clima quente o ano inteiro, praias amplas a minutos do centro, custo de vida moderado e o espetacular antigo leito do Rio Turia transformado num imenso parque verde que atravessa a cidade.</p><p>Em março, a cidade transforma-se completamente durante o festival das <strong>Fallas</strong>, Património da Humanidade, com desfiles, música e espetáculos pirotécnicos impressionantes.</p>'
             ],
 
-            // ── ITÁLIA ───────────────────────────────────────────────────────────────
+            // ── ITALY ───────────────────────────────────────────────────────────────
             [
                 'A vida na universidade mais antiga do mundo: como funcionam as aulas e exames na UniBo',
                 'Dicas práticas sobre o calendário letivo na Universidade de Bolonha, inscrições no AlmaWelcome e como preparar os exames orais italianos.',
@@ -191,7 +191,7 @@ class GuideSeeder extends Seeder
                 '<p>Viver na Cidade Eterna é uma experiência extraordinária, mas exige paciência com a administração pública italiana. O primeiro documento indispensável é o <strong>Codice Fiscale</strong>, que podes obter gratuitamente junto da Agenzia delle Entrate apresentando o teu passaporte e carta de aceitação da universidade.</p>'
             ],
 
-            // ── FRANÇA ───────────────────────────────────────────────────────────────
+            // ── FRANCE ───────────────────────────────────────────────────────────────
             [
                 'Subsídio de alojamento CAF em Paris: como candidatar-se passo a passo',
                 'Como os estudantes internacionais podem receber ajuda financeira mensal para pagar a renda do quarto através da CAF francesa (APL).',
@@ -211,7 +211,7 @@ class GuideSeeder extends Seeder
                 '<p>Para te deslocares em Paris, o passe <strong>Navigo Imagine R Étudiant</strong> oferece viagens ilimitadas por todas as 5 zonas da região de Paris por um valor anual ou mensal muito inferior aos bilhetes normais.</p><p>O passe dá acesso a todas as 14 linhas de metro, linhas de RER e autocarros urbanos da RATP.</p>'
             ],
 
-            // ── ALEMANHA ─────────────────────────────────────────────────────────────
+            // ── GERMANY ─────────────────────────────────────────────────────────────
             [
                 'Semesterticket e vida académica nas universidades de Berlim',
                 'Como funciona a taxa semestral (Semesterbeitrag), o passe de transportes de Berlim e os serviços do Studierendenwerk.',
@@ -231,7 +231,7 @@ class GuideSeeder extends Seeder
                 '<p>Munique tem um dos mercados imobiliários mais caros da Alemanha. A forma mais económica de conseguir alojamento é candidatar-te às residências públicas do <strong>Studierendenwerk München</strong> logo que tenhas a tua carta de nomeação Erasmus em mãos.</p>'
             ],
 
-            // ── CHÉQUIA ──────────────────────────────────────────────────────────────
+            // ── CZECH REPUBLIC ──────────────────────────────────────────────────────
             [
                 'Custo de vida acessível e cantinas universitárias (Menza) em Praga',
                 'Dicas práticas para gerir o teu orçamento na capital checa, refeições económicas nas residências da Charles University e câmbio de moeda.',
@@ -242,7 +242,7 @@ class GuideSeeder extends Seeder
                 '<p>A República Checa utiliza a Coroa Checa (CZK). Praga é uma cidade cosmopolita fantástica com um custo de vida mais acessível do que a maioria das capitais da Europa Ocidental. As refeições nas cantinas universitárias da prestigiada Universidade Carolina são fartas e económicas.</p>'
             ],
 
-            // ── RASCUNHOS (DRAFTS - Ocultos do público e da API) ──────────────────────
+            // ── DRAFTS (Hidden from public views and API) ──────────────────────────
             [
                 'Guia de equivalências ECTS e secretaria académica (Rascunho)',
                 'Ainda em elaboração pelo editor responsável.',

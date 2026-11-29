@@ -8,10 +8,10 @@ use Illuminate\Support\Facades\Log;
 
 class AutoTranslationService
 {
-    // Idiomas suportados pela aplicação
+    // Supported application locales
     public const SUPPORTED_LOCALES = ['pt', 'en', 'hr'];
 
-    // Traduz um texto único da língua de origem para a língua de destino via API MyMemory
+    // Translate a single text string from source to target locale via MyMemory API
     public static function translate(string $text, string $targetLang, string $sourceLang = 'pt'): string
     {
         $text = trim($text);
@@ -36,13 +36,13 @@ class AutoTranslationService
                 }
             }
         } catch (\Throwable $e) {
-            Log::warning("Falha na tradução automática no AutoTranslationService: {$e->getMessage()}");
+            Log::warning("AutoTranslationService translation failed: {$e->getMessage()}");
         }
 
         return $text;
     }
 
-    // Traduz título e resumo do guia e adiciona as novas traduções em lang/{locale}.json
+    // Translate guide title and summary and append translations to lang/{locale}.json
     public static function translateGuide(Guide $guide, ?string $sourceLocale = null): void
     {
         $sourceLocale = $sourceLocale ?: app()->getLocale();

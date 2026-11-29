@@ -8,7 +8,7 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        // A ordem importa: os guias precisam de utilizadores e categorias
+        // Seeder order matters: guides depend on users, categories, and destinations
         $this->call([
             UserSeeder::class,
             CategorySeeder::class,

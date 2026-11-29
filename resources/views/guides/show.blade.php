@@ -19,10 +19,10 @@
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            <!-- Conteúdo Principal (2 Colunas) -->
+            <!-- Main Content (2 Columns) -->
             <div class="lg:col-span-2 space-y-8">
                 <article class="bg-white rounded-3xl p-6 sm:p-10 shadow-sm border border-gray-200">
-                    <!-- Emblemas e Metadados -->
+                    <!-- Badges & Metadata -->
                     @php
                         $displayCity = $guide->destinationCity?->name ?? $guide->city;
                         if (! $displayCity && $guide->title) {
@@ -50,12 +50,12 @@
                         @endif
                     </div>
 
-                    <!-- Título -->
+                    <!-- Title -->
                     <h1 class="text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight leading-tight">
                         {{ __($guide->title) }}
                     </h1>
 
-                    <!-- Autor e Data de Publicação -->
+                    <!-- Author & Published Date -->
                     <div class="mt-4 pb-6 border-b border-gray-100 flex items-center space-x-3 text-sm text-gray-500">
                         <div class="h-9 w-9 rounded-full bg-indigo-100 text-indigo-700 font-bold flex items-center justify-center text-xs uppercase">
                             {{ substr($guide->author->name, 0, 2) }}
@@ -67,12 +67,12 @@
                         </div>
                     </div>
 
-                    <!-- Resumo em Destaque -->
+                    <!-- Summary Callout -->
                     <div class="my-6 p-4 rounded-2xl bg-indigo-50/60 border-l-4 border-indigo-500 text-indigo-950 font-medium text-base leading-relaxed">
                         {{ __($guide->summary) }}
                     </div>
 
-                    <!-- Imagem Complementar -->
+                    <!-- Complementary Image -->
                     <div class="my-8 rounded-2xl overflow-hidden shadow-md border border-gray-200">
                         <img src="{{ $guide->image_full_url }}" alt="{{ $guide->image?->alt_text ?? __($guide->title) }}" class="w-full h-auto max-h-[500px] object-cover">
                         @if ($guide->image?->alt_text)
@@ -86,12 +86,12 @@
                         @endif
                     </div>
 
-                    <!-- Conteúdo do Guia (Rich text sanitizado) -->
+                    <!-- Guide Content (Rich text, sanitized) -->
                     <div class="prose max-w-none text-gray-800 leading-relaxed text-base">
                         {!! __($guide->content) !!}
                     </div>
 
-                    <!-- Botão Voltar -->
+                    <!-- Back Button -->
                     <div class="mt-10 pt-6 border-t border-gray-100">
                         <a href="{{ route('guides.index') }}" class="inline-flex items-center text-sm font-semibold text-indigo-600 hover:text-indigo-800">
                             &larr; {{ __('Back to Guides') }}
@@ -100,9 +100,9 @@
                 </article>
             </div>
 
-            <!-- Barra Lateral (1 Coluna) -->
+            <!-- Sidebar (1 Column) -->
             <div class="space-y-6">
-                <!-- Widget Meteorológico da API Externa -->
+                <!-- External API Weather Widget -->
                 @if ($weather)
                     <div class="bg-white rounded-3xl p-6 shadow-sm border border-gray-200">
                         <div class="flex items-center justify-between border-b border-gray-100 pb-4 mb-4">
@@ -142,7 +142,7 @@
                                 </div>
                             </div>
 
-                            <!-- Informação de cache e data da última atualização -->
+                            <!-- Cache status and last update notice -->
                             <div class="mt-4 pt-3 border-t border-gray-100 text-[11px] text-gray-400 flex items-center justify-between">
                                 <span>
                                     @if ($weather['from_cache'])
@@ -154,7 +154,7 @@
                                 <span class="font-mono text-gray-500">{{ $weather['last_updated'] }}</span>
                             </div>
                         @else
-                            <!-- Estado de contingência em caso de indisponibilidade da API -->
+                            <!-- Fallback error state -->
                             <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-800">
                                 <p class="font-bold">⚠️ {{ __('Weather service temporarily unavailable') }}</p>
                                 <p class="mt-1 text-amber-700">{{ $weather['error'] ?? 'Connection error' }}</p>
@@ -163,7 +163,7 @@
                     </div>
                 @endif
 
-                <!-- Guias relacionados na mesma categoria -->
+                <!-- Related Guides in same category -->
                 @if ($relatedGuides->isNotEmpty())
                     <div class="bg-white rounded-3xl p-6 shadow-sm border border-gray-200">
                         <h3 class="font-bold text-gray-900 text-sm mb-4 pb-2 border-b border-gray-100">
@@ -185,7 +185,7 @@
                     </div>
                 @endif
 
-                <!-- Informações institucionais do projeto -->
+                <!-- Project Info Widget -->
                 <div class="bg-gradient-to-br from-indigo-50 to-sky-50 rounded-3xl p-6 border border-indigo-100">
                     <h4 class="font-bold text-indigo-900 text-sm mb-2">🎓 ErasmusHub</h4>
                     <p class="text-xs text-indigo-950/80 leading-relaxed">

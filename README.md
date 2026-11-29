@@ -1,67 +1,67 @@
 # 🎓 ErasmusHub
 
-> **Design Web Avançado de Serviços Web** &bull; Projeto Semestral  
-> **Tema do Seminário:** *The evolution of web development* (A evolução do desenvolvimento web)  
-> **Plataforma:** PHP 8.5 / Laravel 11/12 &bull; MySQL &bull; Tailwind CSS &bull; REST API &bull; Open-Meteo API  
+> **Advanced Web Services Design & Programming (NTPWS)** &bull; Semester Project  
+> **Seminar Topic:** *The evolution of web development*  
+> **Technology Stack:** PHP 8.3+ / Laravel &bull; MySQL &bull; Tailwind CSS &bull; REST API &bull; Open-Meteo API  
 
 ---
 
-## 📌 1. Visão Geral do Projeto
+## 📌 1. Project Overview
 
-O **ErasmusHub** é uma aplicação web completa desenvolvida para apoiar estudantes em mobilidade Erasmus+. A plataforma oferece guias práticos, dicas de sobrevivência académica e urbana, alojamento, transportes, custo de vida e eventos em diversas cidades europeias (ex.: Lisboa, Porto, Coimbra, Zagreb, Split, Madrid, etc.).
+**ErasmusHub** is a comprehensive, production-ready web application designed to support exchange students embarking on an Erasmus+ mobility program. The platform provides essential city guides, academic tips, accommodation advice, public transport navigation, cost-of-living breakdowns, and local events across major European university destinations (e.g., Zagreb, Split, Lisbon, Porto, Madrid, Prague, etc.).
 
-A aplicação cumpre integralmente todos os requisitos solicitados na disciplina:
-- **Frontend público:** Responsivo, pesquisa dinâmica, filtragem por categorias e cidades, paginação e meteorologia em tempo real.
-- **Multilíngue (i18n):** Suporte completo para 3 línguas: **Inglês (EN)**, **Português (PT)** e **Croata (HR)**.
-- **Backend robusto:** Desenvolvido em PHP com a arquitetura MVC do Laravel.
-- **CMS / Administração de Conteúdos:** Ciclo de vida de guias (rascunhos vs. publicados), editor de texto avançado (Rich Text), upload/remoção de imagens e gestão de categorias.
-- **Controlo de Acesso Baseado em Papéis (RBAC):** Visitante, Utilizador Registado, Editor e Administrador, com invalidação imediata de sessão para contas desativadas.
-- **Base de Dados Relacional:** MySQL com integridade referencial, restrições `restrictOnDelete` e `cascadeOnDelete`, e transações de banco de dados (`DB::transaction`).
-- **API RESTful Própria:** Endpoints documentados com códigos HTTP semânticos (200, 201, 204, 400, 401, 403, 404, 500), validação por **JSON Schema (Draft 2020-12)** e consumo ativo no frontend via JavaScript `fetch()`.
-- **Serviço Web Externo:** Integração com a API **Open-Meteo** para obtenção de dados meteorológicos em tempo real com timeout de 3s, cache de 30 minutos e tolerância a falhas.
+The application fully satisfies all academic requirements and rubric specifications:
+- **Responsive Public Frontend:** Clean mobile-first design, live search, multi-category and city filtering, pagination, and real-time weather integration.
+- **Multilingual Support (i18n):** Complete localization across 3 languages: **English (`en`)**, **Croatian (`hr`)**, and **Portuguese (`pt`)**.
+- **Robust MVC Architecture:** Built with modern PHP using Laravel's Model-View-Controller paradigm, Service classes, and Form Requests.
+- **Content Management System (CMS):** Full guide publication lifecycle (drafts vs. published), rich text authoring, image attachment/cleanup, and administrative category management.
+- **Role-Based Access Control (RBAC):** Distinct permission levels for Guests, Registered Users, Editors, and Administrators, with instantaneous session termination for deactivated accounts.
+- **Relational Database Design:** Normalized MySQL database with strict foreign keys, `restrictOnDelete` protections, `cascadeOnDelete` cleanups, and atomic database transactions (`DB::transaction`).
+- **First-Party RESTful API (`/api/v1`):** Fully documented semantic endpoints (HTTP 200, 201, 204, 400, 401, 403, 404, 500), payload validation powered by **JSON Schema (Draft 2020-12)**, and real-time JavaScript `fetch()` frontend consumption.
+- **External Web Service Integration:** Live weather data from the **Open-Meteo API** featuring a strict 3-second network timeout, 30-minute caching layer, freshness indicators, and graceful offline fallback.
 
 ---
 
-## 👥 2. Perfis de Utilizador e Permissões (RBAC)
+## 👥 2. User Roles and Permissions (RBAC)
 
-| Papel | Descrição | Permissões |
+| Role | Description | Permissions & Capabilities |
 |---|---|---|
-| **Visitante** | Utilizador não autenticado | Consulta páginas públicas, lê guias publicados, pesquisa, filtra e consulta a meteorologia. |
-| **Utilizador Registado** | Estudante com conta ativa | Acede a conteúdos publicados e gere o seu perfil pessoal (nome, email, palavra-passe). Não pode publicar guias nem aceder ao CMS. |
-| **Editor** | Autor de conteúdos | Cria novos guias (rascunho ou publicado), edita e elimina **exclusivamente os seus próprios guias**, faz upload de imagens. Não pode alterar categorias nem gerir utilizadores. |
-| **Administrador** | Gestor total da plataforma | Gere todos os guias (de qualquer autor), cria/edita/elimina categorias, gere utilizadores, altera perfis/roles e ativa/desativa contas. |
+| **Guest** | Unauthenticated visitor | Browse public pages, read published guides, search, filter destinations, and view live weather forecast. |
+| **Registered User** | Verified student account | Access published content and manage personal profile details (name, email, password). No CMS access. |
+| **Editor** | Content author | Create new guides (draft or published), edit and delete **only their own authored guides**, and upload images. Cannot manage categories or system users. |
+| **Administrator** | Full system manager | Manage all guides across all authors, create/edit/delete categories, oversee users, change roles, and activate/deactivate accounts. |
 
-> 🔒 **Segurança ativa:** Ao desativar uma conta (`is_active = false`), o middleware `EnsureUserIsActive` deteta o estado e termina imediatamente a sessão em curso do utilizador, redirecionando-o para o ecrã de login.
+> 🔒 **Active Security Enforcement:** When an account is deactivated (`is_active = false`), the `EnsureUserIsActive` middleware intercepts subsequent requests, instantly revokes the session, and redirects the client to the login screen with an explanatory message.
 
 ---
 
-## 🔑 3. Contas de Teste Pré-Configuradas
+## 🔑 3. Pre-configured Test Accounts
 
-Todas as contas foram criadas via `DatabaseSeeder` com a palavra-passe padrão: `password`.
+All demo accounts are seeded automatically via `DatabaseSeeder`. The default password for all test accounts is: `password`.
 
-| Nome | E-mail | Função (Role) | Estado | Propósito de Teste |
+| Name | Email Address | Role | Status | Evaluation Testing Purpose |
 |---|---|---|---|---|
-| **Admin ErasmusHub** | `admin@example.com` | `admin` | Ativo | Gestão global, categorias, utilizadores e guias |
-| **Editor Um** | `editor1@example.com` | `editor` | Ativo | Testar criação e edição dos seus próprios guias |
-| **Editor Dois** | `editor2@example.com` | `editor` | Ativo | Testar restrição de acesso aos guias de outros editores |
-| **Utilizador Registado**| `user@example.com` | `registered` | Ativo | Testar perfil básico e ausência de poderes no CMS |
-| **Conta Desativada** | `inactive@example.com` | `registered` | **Inativo** | Demonstrar bloqueio e encerramento de sessão imediato |
+| **Admin ErasmusHub** | `admin@example.com` | `admin` | Active | Full administrative control, categories, users, all guides |
+| **Editor One** | `editor1@example.com` | `editor` | Active | Guide creation and updating own authored content |
+| **Editor Two** | `editor2@example.com` | `editor` | Active | Verifying isolation: cannot edit or delete Editor One's guides |
+| **Registered User** | `user@example.com` | `registered` | Active | Verifying profile management and absence of CMS privileges |
+| **Inactive Account** | `inactive@example.com` | `registered` | **Inactive** | Verifying immediate login lockout and session revocation |
 
 ---
 
-## 🗄️ 4. Modelo de Dados e Diagrama ER
+## 🗄️ 4. Data Model and ER Diagram
 
-O modelo relacional segue a notação formal **Crow's Foot (Pé de Galinha)**, com integridade referencial estrita e relações explícitas entre utilizadores, papéis, categorias, cidades e guias:
+The relational data model follows standard **Crow's Foot notation**, enforcing strict referential integrity between users, roles, categories, destinations, guides, and media assets:
 
-### Notação Crow's Foot:
+### Crow's Foot ER Diagram:
 ```mermaid
 erDiagram
-    ROLES ||--o{ USERS : "tem"
-    USERS ||--o{ GUIDES : "escreve"
-    CATEGORIES ||--o{ GUIDES : "classifica"
-    COUNTRIES ||--o{ CITIES : "contem"
-    CITIES ||--o{ GUIDES : "localiza"
-    GUIDES ||--o| IMAGES : "possui"
+    ROLES ||--o{ USERS : "assigned to"
+    USERS ||--o{ GUIDES : "authors"
+    CATEGORIES ||--o{ GUIDES : "classifies"
+    COUNTRIES ||--o{ CITIES : "contains"
+    CITIES ||--o{ GUIDES : "locates"
+    GUIDES ||--o| IMAGES : "features"
 
     ROLES {
         bigint id PK
@@ -141,85 +141,87 @@ erDiagram
     }
 ```
 
-### Regras de Integridade:
-1. **Proteção de Categorias:** Se uma categoria possuir guias associados, o sistema **bloqueia expressamente a sua eliminação** com uma mensagem amigável ao utilizador.
-2. **Exclusão de Imagens:** Ao eliminar um guia, o ficheiro físico em disco é apagado e o registo correspondente na tabela `images` é removido via `cascadeOnDelete`.
-3. **Transações:** A criação e atualização de guias e respetivas imagens é encapsulada em `DB::transaction()`.
+### Referential Integrity Rules:
+1. **Category Deletion Protection:** If a category has associated guides, the application **strictly blocks its deletion**, presenting a descriptive warning to prevent orphaned records.
+2. **Automated Image Cleanup:** When a guide is deleted, the physical media file stored on disk is purged, and the associated record in `images` is removed via database `cascadeOnDelete`.
+3. **Atomic Operations:** Guide and image persistence are wrapped inside `DB::transaction()` blocks to guarantee database consistency.
 
 ---
 
-## 🌐 5. Sistema Multilíngue (i18n)
+## 🌐 5. Multilingual Localization (i18n)
 
-A aplicação dispõe de um alternador visual de idiomas no cabeçalho e suporta 3 línguas:
-* 🇬🇧 **Inglês (`en`)**
-* 🇵🇹 **Português (`pt`)**
-* 🇭🇷 **Croata (`hr`)**
+The user interface includes a visual language switcher in the navigation bar supporting 3 languages:
+* 🇬🇧 **English (`en`)**
+* 🇭🇷 **Croatian (`hr`)**
+* 🇵🇹 **Portuguese (`pt`)**
 
-O idioma escolhido é persistido na sessão através da rota `/locale/{locale}` e aplicado em cada requisição pelo middleware `SetLocale`.
+The selected locale is persisted in the session via the `/locale/{locale}` route and dynamically enforced on every incoming HTTP request by the `SetLocale` middleware. All seeded guides, categories, navigation items, and forms are fully localized.
 
 ---
 
-## 🔌 6. Documentação da API REST Própria (`/api/v1`)
+## 🔌 6. RESTful API Documentation (`/api/v1`)
 
-A API segue os princípios RESTful, devolve `Content-Type: application/json` e suporta paginação e filtros.
+The API conforms to REST principles, returns `Content-Type: application/json`, and includes pagination, filtering, and semantic HTTP status codes.
 
-### Endpoints Disponíveis:
+### Available Endpoints:
 
-| Método | Caminho | Autenticação | Descrição | Códigos HTTP |
+| HTTP Method | Route | Authentication | Description | Status Codes |
 |---|---|---|---|---|
-| `POST` | `/api/v1/login` | Pública | Autenticação e emissão de token Sanctum para testes (Postman/Bruno). | `200`, `403`, `422` |
-| `POST` | `/api/v1/logout` | Sanctum | Revogação do token ativo. | `200`, `401` |
-| `GET` | `/api/v1/destinations` | Pública | Lista de países da UE e respetivas cidades Erasmus. | `200` |
-| `GET` | `/api/v1/destinations/{slug}` | Pública | Detalhes da cidade com previsão meteorológica completa a 7 dias. | `200`, `404` |
-| `GET` | `/api/v1/guides` | Pública | Lista guias publicados com paginação e filtros (`search`, `category_id`, `city`, `per_page`). | `200` |
-| `GET` | `/api/v1/guides/{id}` | Pública | Detalhe de um guia publicado. Rascunhos retornam `404`. | `200`, `404` |
-| `POST` | `/api/v1/guides` | Editor / Admin | Criação de um novo guia com validação server-side. | `201`, `400`, `401`, `403` |
-| `PATCH` | `/api/v1/guides/{id}` | Autor / Admin | Atualização de um guia existente. | `200`, `400`, `401`, `403`, `404` |
-| `DELETE` | `/api/v1/guides/{id}` | Autor / Admin | Eliminação de um guia. Resposta vazia (`noContent`). | `204`, `401`, `403`, `404` |
-| `GET` | `/api/v1/categories` | Pública | Lista todas as categorias e contagem de guias publicados. | `200` |
-| `POST` | `/api/v1/validate-guide-schema` | Pública | Demonstração e verificação de payload contra o **JSON Schema**. | `200` (válido), `400` (inválido) |
+| `POST` | `/api/v1/login` | Public | Authenticates credentials and returns a Bearer token (Sanctum) for API testing. | `200`, `403`, `422` |
+| `POST` | `/api/v1/logout` | Sanctum Bearer | Revokes current API access token. | `200`, `401` |
+| `GET` | `/api/v1/destinations` | Public | Lists European Erasmus destinations grouped with city metadata. | `200` |
+| `GET` | `/api/v1/destinations/{slug}` | Public | Returns city details along with live 7-day weather forecast. | `200`, `404` |
+| `GET` | `/api/v1/guides` | Public | Paginated list of published guides with filter params (`search`, `category_id`, `city`, `per_page`). | `200` |
+| `GET` | `/api/v1/guides/{id}` | Public | Detailed view of a single published guide. Drafts return `404`. | `200`, `404` |
+| `POST` | `/api/v1/guides` | Editor / Admin | Creates a new guide with server-side validation. | `201`, `400`, `401`, `403` |
+| `PATCH` | `/api/v1/guides/{id}` | Author / Admin | Updates an existing guide. | `200`, `400`, `401`, `403`, `404` |
+| `DELETE` | `/api/v1/guides/{id}` | Author / Admin | Deletes a guide and its media. Returns empty body (`noContent`). | `204`, `401`, `403`, `404` |
+| `GET` | `/api/v1/categories` | Public | Returns all categories with count of published guides. | `200` |
+| `POST` | `/api/v1/validate-guide-schema` | Public | Validates a submitted JSON payload against the formal **JSON Schema**. | `200` (valid), `400` (invalid) |
 
-### Exemplo de Resposta `GET /api/v1/guides` (Status 200):
+### Sample Response: `GET /api/v1/guides` (Status 200 OK):
 ```json
 {
   "status": "success",
   "data": [
     {
       "id": 1,
-      "title": "Como encontrar quarto em Lisboa",
-      "slug": "como-encontrar-quarto-em-lisboa",
-      "summary": "Dicas para procurar alojamento sem cair em burlas.",
-      "category": { "id": 1, "name": "Alojamento", "slug": "alojamento" },
-      "author": { "id": 2, "name": "Editor Um" },
-      "city": "Lisboa",
-      "published_at": "2026-11-17T18:00:00.000000Z"
+      "title": "Student dormitories and private flats in Zagreb",
+      "slug": "student-dormitories-and-private-flats-in-zagreb",
+      "summary": "Everything you need to know about Cvjetno Naselje, Stjepan Radic dorms, and renting private flats.",
+      "category": { "id": 1, "name": "Accommodation", "slug": "accommodation" },
+      "author": { "id": 2, "name": "Editor One" },
+      "city": "Zagreb",
+      "published_at": "2026-11-24T23:50:00.000000Z"
     }
   ],
-  "meta": { "current_page": 1, "last_page": 1, "per_page": 10, "total": 5 }
+  "meta": { "current_page": 1, "last_page": 3, "per_page": 10, "total": 26 }
 }
 ```
 
-### Validação por JSON Schema (Draft 2020-12):
-O esquema formal está localizado em `public/schemas/guide-schema.json`. Pode ser testado diretamente via POST para `/api/v1/validate-guide-schema`.
-* **Payload Válido (HTTP 200):**
+### JSON Schema Validation (Draft 2020-12):
+The formal JSON Schema specification is located at `public/schemas/guide-schema.json`. It can be tested via `POST /api/v1/validate-guide-schema`:
+
+* **Valid Payload Example (HTTP 200 OK):**
 ```json
 {
-  "title": "Guia de Sobrevivência em Zagreb",
-  "summary": "Tudo sobre transporte, custo de vida e segurança em Zagreb.",
-  "content": "<p>Zagreb é uma capital acolhedora e segura...</p>",
+  "title": "Erasmus Survival Guide in Zagreb",
+  "summary": "Essential tips for public transport, student menus, and living in Zagreb.",
+  "content": "<p>Zagreb is a welcoming, vibrant capital city with great university traditions...</p>",
   "category_id": 1,
   "city": "Zagreb",
   "status": "published"
 }
 ```
-* **Payload Inválido (HTTP 400):**
+
+* **Invalid Payload Example (HTTP 400 Bad Request):**
 ```json
 {
   "title": "No",
   "content": "Short"
 }
 ```
-*Resposta:*
+*Validation Error Response:*
 ```json
 {
   "status": "invalid",
@@ -232,92 +234,94 @@ O esquema formal está localizado em `public/schemas/guide-schema.json`. Pode se
 }
 ```
 
-### Consumo no Frontend:
-Na página de Destinos (`/destinations`), a aplicação consome ativamente o endpoint `/api/v1/destinations/{slug}` para obter os dados meteorológicos a 7 dias de cada cidade via JavaScript assíncrono, integrando o resultado diretamente na interface do utilizador.
+### Client-side API Consumption:
+On the Destinations page (`/destinations`), the frontend uses asynchronous JavaScript `fetch()` to call `/api/v1/destinations/{slug}`, dynamically rendering the 7-day forecast cards into the DOM.
 
 ---
 
-## ⛅ 7. Integração com API Externa (Open-Meteo)
+## ⛅ 7. External Web Service Integration (Open-Meteo)
 
-O serviço `App\Services\WeatherService` conecta-se à API aberta **Open-Meteo** para obter o clima em tempo real nas cidades dos guias Erasmus:
-- **Resiliência a Falhas:** Timeout configurado para 3 segundos.
-- **Cache Inteligente:** Resultados são mantidos em cache por 30 minutos, evitando requisições repetidas à rede.
-- **Indicador de Frescura:** A interface apresenta ao utilizador se o dado é dinâmico ou recuperado da cache, exibindo o horário exato da última atualização bem-sucedida.
-- **Degradação Suave:** Caso a API externa esteja inacessível ou devolva uma estrutura incompleta, a aplicação não falha e apresenta um componente alternativo com mensagem informativa.
-
----
-
-## 🔒 8. Requisitos de Segurança Implementados
-
-1. **Hash de Palavras-passe:** Armazenamento com `bcrypt` através de `Hash::make()` e verificação segura no login.
-2. **Proteção contra Injeção SQL:** Todas as interações com o banco usam o Eloquent ORM / PDO com binding de parâmetros.
-3. **Proteção contra Cross-Site Scripting (XSS):** Conteúdos provenientes de formulários passam por sanitização (`strip_tags`) permitindo apenas elementos seguros, e saídas Blade utilizam `{{ }}` por padrão.
-4. **Proteção contra CSRF:** Formulários contêm o token de validação `@csrf`.
-5. **Renovação de Sessão:** A sessão é regenerada após o login e terminada de forma segura no logout.
-6. **Desativação de Contas:** Contas com `is_active = false` têm a sessão imediatamente revogada no próximo pedido.
-7. **Validação de Uploads:** Imagens são validadas quanto ao tipo MIME (`jpeg`, `png`, `webp`) e tamanho máximo (2 MB).
-8. **Ocultação de Segredos:** Credenciais sensíveis e chaves de aplicação encontram-se isoladas no ficheiro `.env` (excluído do controlo de versões).
+The `App\Services\WeatherService` connects to the **Open-Meteo REST API** to retrieve real-time weather forecasts for Erasmus host cities:
+- **Resilient Timeout:** Configured with a strict 3-second connection timeout to ensure rapid page load times even during external network lag.
+- **Intelligent Caching:** Weather payloads are cached for 30 minutes, preventing rate-limiting and unnecessary external traffic.
+- **Cache Freshness Indicator:** The user interface explicitly informs students whether data is freshly fetched or served from cache, displaying the timestamp of the last successful synchronization.
+- **Graceful Fallback:** If the external API is temporarily unreachable, the application falls back gracefully to a non-blocking informative card without degrading core functionality.
 
 ---
 
-## 🚀 9. Instruções de Instalação e Execução
+## 🔒 8. Implemented Security Controls
 
-### Pré-requisitos:
-- PHP >= 8.2 (com extensões `pdo_mysql`, `curl`, `mbstring`, `openssl`, `intl`)
+1. **Password Hashing:** Stored with strong `bcrypt` hashing via `Hash::make()` and secure timing-attack-resistant verification.
+2. **SQL Injection Prevention:** 100% of queries use Eloquent ORM or parameterized PDO statements.
+3. **Cross-Site Scripting (XSS) Sanitization:** Form inputs are sanitized, and Blade templates consistently employ automatic escaping `{{ }}`.
+4. **CSRF Protection:** All mutating HTML forms include active `@csrf` token validation.
+5. **Session Regeneration:** Sessions regenerate upon authentication and securely invalidate on logout.
+6. **Account Deactivation:** Middleware checks user active status on every request and immediately terminates blocked sessions.
+7. **Strict Upload Validation:** Uploaded media is verified for authorized MIME types (`image/jpeg`, `image/png`, `image/webp`) and capped at a maximum of 2 MB.
+8. **Secrets Management:** Credentials, API keys, and app tokens remain exclusively in `.env` (excluded from version control).
+
+---
+
+## 🚀 9. Installation and Setup Guide
+
+### Prerequisites:
+- PHP >= 8.2 (with `pdo_mysql`, `curl`, `mbstring`, `openssl`, `intl` extensions enabled)
 - Composer >= 2.x
-- MySQL ou MariaDB (disponível via Laragon)
+- MySQL or MariaDB (via Laragon, XAMPP, or Docker)
 - Node.js & NPM
 
-### Passo a Passo:
+### Step-by-Step Installation:
 ```bash
-# 1. Clonar o repositório e entrar na pasta
+# 1. Clone repository and navigate to workspace
 cd c:\laragon\www\erasmushub
 
-# 2. Instalar dependências PHP
+# 2. Install PHP dependencies
 composer install
 
-# 3. Configurar ambiente
+# 3. Configure environment file
 copy .env.example .env
 php artisan key:generate
 
-# 4. Criar a base de dados MySQL no Laragon com o nome: erasmushub
+# 4. Create the MySQL database named: erasmushub
 
-# 5. Executar as migrações e seeders
+# 5. Run migrations and seed sample content
 php artisan migrate --seed
 
-# 6. Criar o symlink de armazenamento para as imagens
+# 6. Create the storage symlink for uploaded images
 php artisan storage:link
 
-# 7. Compilar os assets de frontend (Tailwind / Vite)
+# 7. Compile frontend assets
 npm install
 npm run build
 
-# 8. Executar os testes automatizados
+# 8. Run automated tests
 php artisan test
 ```
 
-A aplicação fica acessível no navegador em:
-`http://erasmushub.test` ou através de `php artisan serve` em `http://127.0.0.1:8000`.
+The application is accessible locally at:
+`http://erasmushub.test` (Laragon virtual host) or via `php artisan serve` at `http://127.0.0.1:8000`.
 
 ---
 
-## 🧪 10. Testes Automatizados
+## 🧪 10. Automated Test Suite
 
-O projeto inclui uma suite completa de testes automatizados com PHPUnit / Pest:
+The project includes an extensive automated test suite built with PHPUnit:
 ```bash
 php artisan test
 ```
-Resultados obtidos: **46 testes aprovados, 164 asserções, 0 falhas**.
-Cenários cobertos:
-- Acesso à homepage, about, guias públicos e módulo de destinos europeus.
-- Alternância de idioma e persistência em sessão (`en`, `pt`, `hr`).
-- Bloqueio de visitantes a guias em rascunho (`draft`).
-- Desativação imediata de sessão para contas inativas (`is_active = false`).
-- Proibição de exclusão de categoria com guias associados.
-- Restrição de editor: não pode editar guias de outros editores.
-- Emissão de tokens Sanctum (`POST /api/v1/login`) e revogação.
-- Validação de upload malicioso de imagens (MIME type).
-- Proibição de auto-despromoção de administradores.
-- Respostas JSON semânticas da API v1 (200, 404, 204).
-- Validação formal do payload contra o JSON Schema.
-- Consulta e previsão meteorológica a 7 dias com cache e tolerância a falhas.
+
+Current test results: **46 tests passed, 164 assertions, 0 failures**.
+
+Covered test scenarios:
+- Public route availability: Homepage, About, Destinations, Published Guides.
+- Multilingual session persistence across `en`, `hr`, and `pt`.
+- Guest restrictions: Draft guides hidden from visitors (HTTP 404).
+- Immediate session termination upon account deactivation (`is_active = false`).
+- Referential integrity: Category deletion blocked when guides are attached.
+- Author isolation: Editors cannot edit or delete guides authored by others.
+- API Sanctum authentication: Login token issuance and token revocation.
+- Malicious file upload blocking (MIME type enforcement).
+- Self-demotion guard: Administrators cannot revoke their own admin status.
+- Semantic RESTful API status codes (200, 201, 204, 400, 401, 403, 404).
+- Formal payload validation against JSON Schema (Draft 2020-12).
+- Open-Meteo external service resilience, caching, and fallback handling.

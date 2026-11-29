@@ -14,7 +14,7 @@ return new class extends Migration
             $table->string('name')->unique();
         });
 
-        // Funções fixas do sistema
+        // Fixed system roles
         DB::table('roles')->insert([
             ['name' => 'registered'], // id 1
             ['name' => 'editor'],     // id 2

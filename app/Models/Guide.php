@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class Guide extends Model
 {
-    // author_id não está aqui de propósito: é sempre definido pelo servidor
+    // author_id is omitted intentionally: always set securely by the server
     protected $fillable = [
         'title',
         'slug',
@@ -49,10 +49,10 @@ class Guide extends Model
         return $this->hasOne(Image::class);
     }
 
-    // Devolve o URL da imagem do guia:
-    // 1. Imagem enviada no CMS (storage público)
-    // 2. Foto local do destino/cidade
-    // 3. Imagem padrão
+    // Return full image URL for the guide:
+    // 1. Uploaded CMS image (public storage)
+    // 2. Local destination city photo
+    // 3. Default fallback guide banner
     public function getImageFullUrlAttribute(): string
     {
         if ($this->image && \Illuminate\Support\Facades\Storage::disk('public')->exists($this->image->path)) {
@@ -79,13 +79,13 @@ class Guide extends Model
         return asset('images/default-guide.jpg');
     }
 
-    // Só guias publicados (usado no site público e na API)
+    // Only published guides (used across public views and REST API)
     public function scopePublished(Builder $query): Builder
     {
         return $query->where('status', 'published');
     }
 
-    // Tradução automática de novos guias para os restantes idiomas suportados
+    // Auto-translate guide title and summary across supported locales upon creation
     protected static function booted(): void
     {
         static::saved(function (Guide $guide) {

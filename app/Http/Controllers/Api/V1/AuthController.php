@@ -11,7 +11,7 @@ use Illuminate\Validation\ValidationException;
 
 class AuthController extends Controller
 {
-    // Emissão de token Sanctum para autenticação e testes da API (ex: Postman/Bruno)
+    // Issue Sanctum token for API authentication and testing (e.g. Postman/Bruno)
     public function login(Request $request): JsonResponse
     {
         $request->validate([
@@ -37,7 +37,7 @@ class AuthController extends Controller
 
         $deviceName = $request->device_name ?? 'api-client';
 
-        // Revoga tokens anteriores deste dispositivo para evitar acumulação
+        // Revoke previous tokens for this device to prevent token bloat
         $user->tokens()->where('name', $deviceName)->delete();
 
         $token = $user->createToken($deviceName)->plainTextToken;
@@ -54,7 +54,7 @@ class AuthController extends Controller
         ], 200, ['Content-Type' => 'application/json']);
     }
 
-    // Revogação do token ativo (logout da API)
+    // Revoke active token (API logout)
     public function logout(Request $request): JsonResponse
     {
         $request->user()->currentAccessToken()->delete();

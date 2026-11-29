@@ -11,7 +11,7 @@ use Illuminate\Http\Request;
 
 class DestinationController extends Controller
 {
-    // Devolve todos os países e respetivas cidades Erasmus
+    // Return all countries and their Erasmus cities
     public function index(): JsonResponse
     {
         $countries = Country::with(['cities'])->orderBy('name')->get();
@@ -22,7 +22,7 @@ class DestinationController extends Controller
         ], 200, ['Content-Type' => 'application/json']);
     }
 
-    // Devolve uma cidade específica com a sua previsão meteorológica a 7 dias
+    // Return a specific city with its 7-day weather forecast
     public function show(string $slug, WeatherService $weatherService): JsonResponse
     {
         $city = City::with('country')

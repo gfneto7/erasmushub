@@ -8,7 +8,7 @@ use Illuminate\Http\JsonResponse;
 
 class CategoryController extends Controller
 {
-    // Devolve a lista de todas as categorias com contagem de guias publicados
+    // Return all categories with count of published guides
     public function index(): JsonResponse
     {
         $categories = Category::withCount(['guides' => function ($q) {
