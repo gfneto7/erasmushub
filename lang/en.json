@@ -428,5 +428,11 @@
     "<p>A República Checa utiliza a Coroa Checa (CZK). Praga é uma cidade cosmopolita fantástica com um custo de vida mais acessível do que a maioria das capitais da Europa Ocidental. As refeições nas cantinas universitárias da prestigiada Universidade Carolina são fartas e económicas.</p>": "<p>The Czech Republic operates with the Czech Crown (CZK). Prague is a fantastic cosmopolitan capital with living expenses significantly lower than Western European cities. Hearty, affordable meals are served daily across the student menza cafeterias of the esteemed Charles University.</p>",
     "<p>Texto de rascunho por rever antes da publicação oficial.</p>": "<p>Draft text under review prior to official publication.</p>",
     "<p>Em preparação com informação de bancos digitais e tradicionais.</p>": "<p>In preparation with information on digital and traditional banking options.</p>",
-    "<p>Conteúdo de rascunho temporário reservado a administradores.</p>": "<p>Temporary draft content reserved for platform administrators.</p>"
+    "<p>Conteúdo de rascunho temporário reservado a administradores.</p>": "<p>Temporary draft content reserved for platform administrators.</p>",
+    "alojamento": "accommodation",
+    "transportes": "transport",
+    "comida": "food",
+    "burocracia": "bureaucracy",
+    "vida-social": "social-life",
+    "universidade": "university"
 }

@@ -36,7 +36,7 @@
                                     {{ __($cat->name) }}
                                 </td>
                                 <td class="px-6 py-4 font-mono text-xs text-gray-500">
-                                    {{ $cat->slug }}
+                                    {{ __($cat->slug) }}
                                 </td>
                                 <td class="px-6 py-4 text-xs text-gray-600 max-w-xs truncate">
                                     {{ __($cat->description) ?? '—' }}
