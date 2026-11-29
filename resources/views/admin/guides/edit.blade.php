@@ -2,7 +2,7 @@
     <x-slot name="header">
         <div class="flex items-center justify-between">
             <h1 class="text-2xl font-bold text-gray-900">
-                ✏️ {{ __('Edit Guide') }}: <span class="text-indigo-600 truncate">{{ $guide->title }}</span>
+                ✏️ {{ __('Edit Guide') }}: <span class="text-indigo-600 truncate">{{ __($guide->title) }}</span>
             </h1>
             <a href="{{ route('admin.guides.index') }}" class="text-sm font-semibold text-gray-600 hover:text-gray-900">
                 &larr; {{ __('Back') }}
@@ -32,10 +32,10 @@
             <!-- Author & Timestamps Metadata -->
             <div class="p-3 bg-gray-50 rounded-xl text-xs text-gray-500 flex flex-wrap gap-4 border border-gray-100">
                 <span><strong>{{ __('Author') }}:</strong> {{ $guide->author->name }}</span>
-                <span><strong>Created:</strong> {{ $guide->created_at->format('d/m/Y H:i') }}</span>
-                <span><strong>Last Updated:</strong> {{ $guide->updated_at->format('d/m/Y H:i') }}</span>
+                <span><strong>{{ __('Created') }}:</strong> {{ $guide->created_at->format('d/m/Y H:i') }}</span>
+                <span><strong>{{ __('Last Updated') }}:</strong> {{ $guide->updated_at->format('d/m/Y H:i') }}</span>
                 @if ($guide->published_at)
-                    <span><strong>Published At:</strong> {{ $guide->published_at->format('d/m/Y H:i') }}</span>
+                    <span><strong>{{ __('Published At') }}:</strong> {{ $guide->published_at->format('d/m/Y H:i') }}</span>
                 @endif
             </div>
 
@@ -125,8 +125,8 @@
                     <button type="button" onclick="insertTag('<h2>', '</h2>')" class="px-2 py-1 bg-white border border-gray-200 rounded font-semibold hover:bg-gray-100">H2</button>
                     <button type="button" onclick="insertTag('<h3>', '</h3>')" class="px-2 py-1 bg-white border border-gray-200 rounded font-semibold hover:bg-gray-100">H3</button>
                     <button type="button" onclick="insertTag('<p>', '</p>')" class="px-2 py-1 bg-white border border-gray-200 rounded hover:bg-gray-100">&lt;p&gt;</button>
-                    <button type="button" onclick="insertTag('<ul>\n  <li>', '</li>\n</ul>')" class="px-2 py-1 bg-white border border-gray-200 rounded hover:bg-gray-100">&bull; List</button>
-                    <button type="button" onclick="insertTag('<blockquote>', '</blockquote>')" class="px-2 py-1 bg-white border border-gray-200 rounded hover:bg-gray-100">&ldquo; Quote</button>
+                    <button type="button" onclick="insertTag('<ul>\n  <li>', '</li>\n</ul>')" class="px-2 py-1 bg-white border border-gray-200 rounded hover:bg-gray-100">&bull; {{ __('List') }}</button>
+                    <button type="button" onclick="insertTag('<blockquote>', '</blockquote>')" class="px-2 py-1 bg-white border border-gray-200 rounded hover:bg-gray-100">&ldquo; {{ __('Quote') }}</button>
                 </div>
                 <textarea name="content" id="guide_content" rows="12" required class="w-full text-sm font-mono rounded-b-xl border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 shadow-sm">{{ old('content', $guide->content) }}</textarea>
                 @error('content')
@@ -141,7 +141,7 @@
                         <img src="{{ asset('storage/' . $guide->image->path) }}" alt="{{ $guide->image->alt_text ?? $guide->title }}" class="h-24 w-36 object-cover rounded-xl shadow-sm">
                         <div class="flex-grow text-xs text-gray-600">
                             <p class="font-bold text-gray-800">{{ __('Current Image') }}</p>
-                            <p>Type: {{ $guide->image->mime_type }} &bull; Size: {{ round($guide->image->size / 1024, 1) }} KB</p>
+                            <p>{{ __('Type') }}: {{ $guide->image->mime_type }} &bull; {{ __('Size') }}: {{ round($guide->image->size / 1024, 1) }} KB</p>
                             <label class="inline-flex items-center mt-2 text-rose-600 font-semibold cursor-pointer">
                                 <input type="checkbox" name="remove_image" value="1" class="rounded border-gray-300 text-rose-600 focus:ring-rose-500">
                                 <span class="ms-2">🗑️ {{ __('Remove Image') }}</span>
@@ -165,7 +165,7 @@
                         <label for="alt_text" class="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-1">
                             {{ __('Alt Text (Accessibility)') }}
                         </label>
-                        <input type="text" name="alt_text" id="alt_text" value="{{ old('alt_text', $guide->image?->alt_text) }}" placeholder="Description of the image..." class="w-full text-sm rounded-xl border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 shadow-sm">
+                        <input type="text" name="alt_text" id="alt_text" value="{{ old('alt_text', $guide->image?->alt_text) }}" placeholder="{{ __('Description of the image...') }}" class="w-full text-sm rounded-xl border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 shadow-sm">
                     </div>
                 </div>
             </div>

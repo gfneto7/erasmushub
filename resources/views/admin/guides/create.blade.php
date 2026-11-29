@@ -33,7 +33,7 @@
                 <label for="title" class="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-1">
                     {{ __('Title') }} <span class="text-rose-500">*</span>
                 </label>
-                <input type="text" name="title" id="title" value="{{ old('title') }}" required class="w-full text-base rounded-xl border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 shadow-sm" placeholder="e.g. Best Neighborhoods for Student Accommodation in Lisbon">
+                <input type="text" name="title" id="title" value="{{ old('title') }}" required class="w-full text-base rounded-xl border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 shadow-sm" placeholder="{{ __('e.g. Best Neighborhoods for Student Accommodation in Lisbon') }}">
                 @error('title')
                     <p class="text-xs text-rose-600 mt-1">{{ $message }}</p>
                 @enderror
@@ -97,7 +97,7 @@
                 <label for="summary" class="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-1">
                     {{ __('Summary') }} ({{ __('Introductory excerpt, max 500 chars') }}) <span class="text-rose-500">*</span>
                 </label>
-                <textarea name="summary" id="summary" rows="3" required maxlength="500" class="w-full text-sm rounded-xl border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 shadow-sm" placeholder="Brief summary of the guide...">{{ old('summary') }}</textarea>
+                <textarea name="summary" id="summary" rows="3" required maxlength="500" class="w-full text-sm rounded-xl border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 shadow-sm" placeholder="{{ __('Brief summary of the guide...') }}">{{ old('summary') }}</textarea>
                 @error('summary')
                     <p class="text-xs text-rose-600 mt-1">{{ $message }}</p>
                 @enderror
@@ -115,10 +115,10 @@
                     <button type="button" onclick="insertTag('<h2>', '</h2>')" class="px-2 py-1 bg-white border border-gray-200 rounded font-semibold hover:bg-gray-100">H2</button>
                     <button type="button" onclick="insertTag('<h3>', '</h3>')" class="px-2 py-1 bg-white border border-gray-200 rounded font-semibold hover:bg-gray-100">H3</button>
                     <button type="button" onclick="insertTag('<p>', '</p>')" class="px-2 py-1 bg-white border border-gray-200 rounded hover:bg-gray-100">&lt;p&gt;</button>
-                    <button type="button" onclick="insertTag('<ul>\n  <li>', '</li>\n</ul>')" class="px-2 py-1 bg-white border border-gray-200 rounded hover:bg-gray-100">&bull; List</button>
-                    <button type="button" onclick="insertTag('<blockquote>', '</blockquote>')" class="px-2 py-1 bg-white border border-gray-200 rounded hover:bg-gray-100">&ldquo; Quote</button>
+                    <button type="button" onclick="insertTag('<ul>\n  <li>', '</li>\n</ul>')" class="px-2 py-1 bg-white border border-gray-200 rounded hover:bg-gray-100">&bull; {{ __('List') }}</button>
+                    <button type="button" onclick="insertTag('<blockquote>', '</blockquote>')" class="px-2 py-1 bg-white border border-gray-200 rounded hover:bg-gray-100">&ldquo; {{ __('Quote') }}</button>
                 </div>
-                <textarea name="content" id="guide_content" rows="10" required class="w-full text-sm font-mono rounded-b-xl border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 shadow-sm" placeholder="<p>Full detailed content of the guide...</p>">{{ old('content') }}</textarea>
+                <textarea name="content" id="guide_content" rows="10" required class="w-full text-sm font-mono rounded-b-xl border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 shadow-sm" placeholder="{{ __('<p>Full detailed content of the guide...</p>') }}">{{ old('content') }}</textarea>
                 @error('content')
                     <p class="text-xs text-rose-600 mt-1">{{ $message }}</p>
                 @enderror
@@ -140,7 +140,7 @@
                     <label for="alt_text" class="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-1">
                         {{ __('Alt Text (Accessibility)') }}
                     </label>
-                    <input type="text" name="alt_text" id="alt_text" value="{{ old('alt_text') }}" placeholder="Description of the image..." class="w-full text-sm rounded-xl border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 shadow-sm">
+                    <input type="text" name="alt_text" id="alt_text" value="{{ old('alt_text') }}" placeholder="{{ __('Description of the image...') }}" class="w-full text-sm rounded-xl border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 shadow-sm">
                 </div>
             </div>
 

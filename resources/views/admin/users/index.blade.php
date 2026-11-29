@@ -27,7 +27,7 @@
                         <option value="">-- {{ __('All') }} --</option>
                         @foreach ($roles as $r)
                             <option value="{{ $r->id }}" {{ (string)$roleId === (string)$r->id ? 'selected' : '' }}>
-                                {{ ucfirst($r->name) }}
+                                {{ __($r->name) }}
                             </option>
                         @endforeach
                     </select>

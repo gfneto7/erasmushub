@@ -2,7 +2,7 @@
     <x-slot name="header">
         <div class="flex items-center justify-between">
             <h1 class="text-2xl font-bold text-gray-900">
-                🏷️ {{ __('Edit Category') }}: <span class="text-indigo-600">{{ $category->name }}</span>
+                🏷️ {{ __('Edit Category') }}: <span class="text-indigo-600">{{ __($category->name) }}</span>
             </h1>
             <a href="{{ route('admin.categories.index') }}" class="text-sm font-semibold text-gray-600 hover:text-gray-900">
                 &larr; {{ __('Back') }}
@@ -31,7 +31,7 @@
                 <label for="description" class="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-1">
                     {{ __('Description') }}
                 </label>
-                <textarea name="description" id="description" rows="4" class="w-full text-sm rounded-xl border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 shadow-sm">{{ old('description', $category->description) }}</textarea>
+                <textarea name="description" id="description" rows="4" class="w-full text-sm rounded-xl border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 shadow-sm" placeholder="{{ __('Short description of what guides belong to this category...') }}">{{ old('description', $category->description) }}</textarea>
                 @error('description')
                     <p class="text-xs text-rose-600 mt-1">{{ $message }}</p>
                 @enderror

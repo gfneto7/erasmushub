@@ -41,13 +41,13 @@
                 <select name="role_id" id="role_id" required class="w-full text-sm rounded-xl border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 shadow-sm">
                     @foreach ($roles as $role)
                         <option value="{{ $role->id }}" {{ old('role_id', $user->role_id) == $role->id ? 'selected' : '' }}>
-                            {{ ucfirst($role->name) }}
+                            {{ __($role->name) }}
                             @if ($role->name === 'admin')
-                                (Full access to all guides, categories and users)
+                                ({{ __('Full access to all guides, categories and users') }})
                             @elseif ($role->name === 'editor')
-                                (Can create and edit own guides)
+                                ({{ __('Can create and edit own guides') }})
                             @else
-                                (Standard registered user)
+                                ({{ __('Standard registered user') }})
                             @endif
                         </option>
                     @endforeach

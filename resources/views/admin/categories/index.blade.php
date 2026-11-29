@@ -39,7 +39,7 @@
                                     {{ $cat->slug }}
                                 </td>
                                 <td class="px-6 py-4 text-xs text-gray-600 max-w-xs truncate">
-                                    {{ $cat->description ?? '—' }}
+                                    {{ __($cat->description) ?? '—' }}
                                 </td>
                                 <td class="px-6 py-4 whitespace-nowrap">
                                     <span class="px-2.5 py-1 text-xs font-bold rounded-full {{ $cat->guides_count > 0 ? 'bg-indigo-100 text-indigo-800' : 'bg-gray-100 text-gray-600' }}">
