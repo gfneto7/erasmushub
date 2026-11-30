@@ -18,32 +18,32 @@ jobs:
         uses: shivammathur/setup-php@v2
         with:
           php-version: '8.4'
-          extensions: mbstring, pdo, pdo_sqlite, sqlite3, dom, curl, json, fileinfo, xml, intl
+          extensions: mbstring, pdo, pdo_sqlite, sqlite3, dom, curl, json, fileinfo, xml, intl, zip, bcmath
           coverage: none
-
-      - name: Copy .env
-        run: cp .env.example .env
-
-      - name: Configure SQLite for testing
-        run: |
-          touch database/database.sqlite
-          echo "DB_CONNECTION=sqlite" >> .env
-          echo "DB_DATABASE=$(pwd)/database/database.sqlite" >> .env
 
       - name: Install Composer dependencies
         run: composer install --no-interaction --prefer-dist --optimize-autoloader
 
-      - name: Generate application key
-        run: php artisan key:generate
+      - name: Create SQLite database file
+        run: touch database/database.sqlite
 
-      - name: Run migrations
-        run: php artisan migrate --force
+      - name: Set up environment for CI
+        run: |
+          cp .env.example .env
+          echo "APP_ENV=testing" >> .env
+          echo "APP_KEY=" >> .env
+          echo "DB_CONNECTION=sqlite" >> .env
+          echo "DB_DATABASE=$(pwd)/database/database.sqlite" >> .env
+          echo "SESSION_DRIVER=array" >> .env
+          echo "CACHE_STORE=array" >> .env
+          echo "QUEUE_CONNECTION=sync" >> .env
+          echo "MAIL_MAILER=array" >> .env
+
+      - name: Generate application key
+        run: php artisan key:generate --env=testing
+
+      - name: Run database migrations
+        run: php artisan migrate --force --env=testing
 
       - name: Run tests
-        run: |
-          php artisan test 2>&1 | tee test-output.txt || {
-            grep -E "FAIL|Failed|Error|Exception" test-output.txt -B 2 -A 5 | while IFS= read -r line; do
-              echo "::error::$line"
-            done
-            exit 1
-          }
+        run: php artisan test
