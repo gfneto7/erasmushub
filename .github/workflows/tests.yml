@@ -39,6 +39,13 @@ jobs:
           echo "QUEUE_CONNECTION=sync" >> .env
           echo "MAIL_MAILER=array" >> .env
 
+      - name: Create Vite manifest stub for tests
+        run: |
+          mkdir -p public/build/assets
+          echo '{"resources/css/app.css":{"file":"assets/app.css","src":"resources/css/app.css","isEntry":true},"resources/js/app.js":{"file":"assets/app.js","src":"resources/js/app.js","isEntry":true}}' > public/build/manifest.json
+          touch public/build/assets/app.css
+          touch public/build/assets/app.js
+
       - name: Generate application key
         run: php artisan key:generate --env=testing
 
