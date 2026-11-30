@@ -41,10 +41,9 @@ jobs:
 
       - name: Run tests
         run: |
-          php artisan test 2>&1 | tee test-output.txt
-          EXIT_CODE=${PIPESTATUS[0]}
-          echo "### Test Execution Results" >> $GITHUB_STEP_SUMMARY
-          echo '```' >> $GITHUB_STEP_SUMMARY
-          cat test-output.txt >> $GITHUB_STEP_SUMMARY
-          echo '```' >> $GITHUB_STEP_SUMMARY
-          exit $EXIT_CODE
+          php artisan test 2>&1 | tee test-output.txt || {
+            grep -E "FAIL|Failed|Error|Exception" test-output.txt -B 2 -A 5 | while IFS= read -r line; do
+              echo "::error::$line"
+            done
+            exit 1
+          }
